@@ -18,17 +18,31 @@ const login=()=>new Promise(res=>{
   d.querySelector('form').onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target);
     const{error}=await sb.auth.signInWithPassword({email:f.get('e'),password:f.get('p')});
     if(error)d.querySelector('#le').textContent='E-mail ou senha incorretos.';else{d.remove();res()}}});
+const PEND='mapa-dietas-pendente';
+const pend=(v)=>{try{v?localStorage.setItem(PEND,'1'):localStorage.removeItem(PEND)}catch{}};
+const temPend=()=>{try{return !!localStorage.getItem(PEND)}catch{return false}};
+let espera=0,rt=null,canal=false;
+const retentar=fn=>{clearTimeout(rt);espera=Math.min((espera||2000)*2,60000);rt=setTimeout(fn,espera)};
 const enviar=async()=>{ultimo=Date.now();
   const{error}=await sb.from('mapa_estado').upsert({id:ROW,data:getS(),updated_at:new Date().toISOString(),client:CLIENT});
-  error?(console.error(error),estado('Erro ao salvar na nuvem','#a61b1b')):estado('Salvo na nuvem ✓')};
-N.salvar=()=>{estado('Salvando…');clearTimeout(tm);tm=setTimeout(enviar,600)};
-N.iniciar=async(get,set)=>{getS=get;setS=set;
-  const{data:{session}}=await sb.auth.getSession();if(!session)await login();
-  const{data,error}=await sb.from('mapa_estado').select('data').eq('id',ROW).maybeSingle();
-  if(error){console.error(error);return estado('Nuvem indisponível: modo local','#a61b1b')}
-  if(data?.data)set(data.data);else await enviar();
-  estado('Conectado ✓');
+  if(error){console.error(error);estado('Sem conexão: tentando de novo…','#a61b1b');retentar(enviar);return false}
+  pend(false);espera=0;estado('Salvo na nuvem ✓');return true};
+N.salvar=()=>{pend(true);estado('Salvando…');clearTimeout(tm);tm=setTimeout(enviar,600)};
+const ouvir=()=>{if(canal)return;canal=true;
   sb.channel('mapa').on('postgres_changes',{event:'*',schema:'public',table:'mapa_estado'},p=>{
     const r=p.new;if(!r||r.client===CLIENT||!r.data)return;
-    if($('#dlg')?.open)return;set(r.data);estado('Atualizado por outro usuário')}).subscribe()};
+    if($('#dlg')?.open||temPend())return;setS(r.data);estado('Atualizado por outro usuário')}).subscribe()};
+const conectar=async()=>{clearTimeout(rt);
+  const{data,error}=await sb.from('mapa_estado').select('data').eq('id',ROW).maybeSingle();
+  if(error){console.error(error);
+    if(error.status===401||error.status===403||/JWT/i.test(error.message||'')){await sb.auth.signOut();await login();return conectar()}
+    estado('Nuvem indisponível: tentando de novo…','#a61b1b');return retentar(conectar)}
+  espera=0;
+  if(temPend()||!data?.data){if(!await enviar())return}else setS(data.data);
+  estado('Conectado ✓');ouvir()};
+N.iniciar=async(get,set)=>{getS=get;setS=set;
+  const{data:{session}}=await sb.auth.getSession();if(!session)await login();
+  addEventListener('online',()=>{espera=0;temPend()?enviar():conectar()});
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden&&temPend())enviar()});
+  await conectar()};
 })();
