@@ -18,10 +18,12 @@ const sprites=CORES.map(([ponta,base])=>{
 
 let W=0,H=0,dpr=1,ps=[],corre=false,ultimo=0,t0=performance.now();
 
+/* a pétala chega embaixo e fica deitada sobre a borda por alguns segundos */
+const pousa=p=>{p.pousado=true;p.t=0;p.y=H-p.s*.2-rnd(0,5);p.rv*=.5};
 const nova=(ini)=>{
   const p={s:rnd(16,32),v:(Math.random()*CORES.length)|0,rot:rnd(0,6.28),rv:rnd(-1.4,1.4),fl:rnd(0,6.28),fv:rnd(1.2,3),
-    ph:rnd(0,6.28),fq:rnd(.6,1.4),am:rnd(6,16),cai:rnd(12,26),pe:rnd(.7,1.25),a:rnd(.7,1)};
-  if(ini){p.x=rnd(0,W);p.y=rnd(-10,H)}
+    ph:rnd(0,6.28),fq:rnd(.6,1.4),am:rnd(6,16),cai:rnd(12,26),pe:rnd(.7,1.25),a0:rnd(.7,1),fade:1,sy:1,flat:rnd(.3,.5),pousado:false,t:0,dur:rnd(4,9)};
+  if(ini){p.x=rnd(0,W);p.y=rnd(-10,H);if(Math.random()<.15){pousa(p);p.t=rnd(0,p.dur*.6);p.sy=p.flat}}
   else if(Math.random()<.6){p.x=rnd(-20,W*.8);p.y=-20}
   else{p.x=-25;p.y=rnd(-10,H*.7)}
   return p};
@@ -38,13 +40,18 @@ function desenha(t,dt){
   const vento=34+26*Math.sin(t*.4)+14*Math.sin(t*1.3+2);/* px/s para a direita, com rajadas */
   for(const p of ps){
     if(dt){
-      p.x+=(vento*p.pe+Math.cos(t*p.fq+p.ph)*p.am*.8)*dt;
-      p.y+=(p.cai+Math.sin(t*p.fq*1.7+p.ph)*p.am*.6)*dt;
-      p.rot+=p.rv*dt;p.fl+=p.fv*dt;
-      if(p.x>W+30||p.y>H+30)Object.assign(p,nova(false))}
-    ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.rot);
-    ctx.scale(1,Math.max(.25,Math.abs(Math.cos(p.fl))));/* a pétala vira no ar */
-    ctx.globalAlpha=p.a;ctx.drawImage(sprites[p.v],-p.s/2,-p.s/2,p.s,p.s);ctx.restore()}
+      if(!p.pousado){
+        p.x+=(vento*p.pe+Math.cos(t*p.fq+p.ph)*p.am*.8)*dt;
+        p.y+=(p.cai+Math.sin(t*p.fq*1.7+p.ph)*p.am*.6)*dt;
+        p.rot+=p.rv*dt;p.fl+=p.fv*dt;p.sy=Math.max(.25,Math.abs(Math.cos(p.fl)));/* a pétala vira no ar */
+        if(p.y>=H-p.s*.2)pousa(p);
+        else if(p.x>W+30)Object.assign(p,nova(false))}
+      else{
+        p.t+=dt;p.rv*=Math.max(0,1-dt*4);p.rot+=p.rv*dt;p.sy+=(p.flat-p.sy)*Math.min(1,dt*6);
+        p.x+=Math.max(0,vento-30)*.05*dt;/* uma rajada forte ainda arrasta a pétala um pouco */
+        if(p.t>p.dur){p.fade-=dt/2;if(p.fade<=0)Object.assign(p,nova(false))}}}
+    ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.rot);ctx.scale(1,p.sy);
+    ctx.globalAlpha=p.a0*p.fade;ctx.drawImage(sprites[p.v],-p.s/2,-p.s/2,p.s,p.s);ctx.restore()}
 }
 
 function laco(agora){
