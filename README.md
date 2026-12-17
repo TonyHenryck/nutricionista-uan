@@ -1,1 +1,26 @@
-# nutricionista-uan
+# Mapa de Dietas UPA
+
+App estático (HTML único) para o mapa de dietas, com login e sincronização via **Supabase**, hospedado na **Vercel**.
+
+## Estrutura
+- `index.html` – o app (mesmo sistema original; `localStorage` continua como cache/offline)
+- `sync.js` – login (e-mail/senha), salvamento e atualização em tempo real
+- `supabase-config.js` – URL e anon key do seu projeto
+- `supabase/schema.sql` – tabela + RLS (só usuários logados)
+- `vendor/supabase.js` – supabase-js 2.120.1 (empacotado, sem CDN)
+
+## 1. Supabase
+1. Crie o projeto em supabase.com.
+2. SQL Editor → cole e rode `supabase/schema.sql`.
+3. Authentication → Users → **Add user** (um por pessoa da equipe).
+4. Authentication → Sign In / Providers → **desligue** "Allow new users to sign up" (são dados de pacientes).
+5. Settings → API → copie *Project URL* e *anon public key* para `supabase-config.js` e faça commit.
+
+## 2. Vercel
+1. vercel.com → Add New Project → importe `TonyHenryck/nutricionista-uan`.
+2. Framework: *Other*; sem build command; output = raiz. Deploy.
+
+## 3. Domínio nutricionista.oceanenia.com.br
+1. Vercel → Project → Settings → Domains → adicione `nutricionista.oceanenia.com.br`.
+2. No DNS de `oceanenia.com.br` crie: **CNAME** `nutricionista` → `cname.vercel-dns.com` (ou o valor que a Vercel mostrar).
+3. Aguarde a propagação; o HTTPS é emitido automaticamente.
