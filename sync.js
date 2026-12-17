@@ -16,8 +16,12 @@ const login=()=>new Promise(res=>{
   d.innerHTML='<form style="background:#fff;border:1px solid #dcc3d8;border-radius:18px;padding:24px;width:min(360px,92vw);display:grid;gap:10px"><h2 style="margin:0;color:#7d4a78">Mapa de Dietas UPA</h2><label>E-mail<input name="e" type="email" required autocomplete="username" style="width:100%;min-height:42px;padding:7px 10px;border:1px solid #a56b9f;border-radius:12px"></label><label>Senha<input name="p" type="password" required autocomplete="current-password" style="width:100%;min-height:42px;padding:7px 10px;border:1px solid #a56b9f;border-radius:12px"></label><button style="min-height:42px;border-radius:22px;border:0;background:#7d4a78;color:#fff;font-weight:700;cursor:pointer">Entrar</button><p id="le" style="margin:0;color:#a61b1b;min-height:1.2em"></p></form>';
   document.body.appendChild(d);
   d.querySelector('form').onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target);
-    const{error}=await sb.auth.signInWithPassword({email:f.get('e'),password:f.get('p')});
-    if(error)d.querySelector('#le').textContent='E-mail ou senha incorretos.';else{d.remove();res()}}});
+    const le=d.querySelector('#le'),bt=d.querySelector('button');bt.disabled=true;le.textContent='Entrando…';le.style.color='#6b5069';
+    let error;try{({error}=await sb.auth.signInWithPassword({email:f.get('e'),password:f.get('p')}))}catch(x){error=x}
+    bt.disabled=false;le.style.color='#a61b1b';
+    if(!error){d.remove();return res()}
+    const cred=error.code==='invalid_credentials'||error.status===400;
+    le.textContent=cred?'E-mail ou senha incorretos.':'Não foi possível falar com o servidor (Supabase). Sua senha pode estar certa. Tente de novo em alguns minutos.'}});
 const PEND='mapa-dietas-pendente';
 const pend=(v)=>{try{v?localStorage.setItem(PEND,'1'):localStorage.removeItem(PEND)}catch{}};
 const temPend=()=>{try{return !!localStorage.getItem(PEND)}catch{return false}};
