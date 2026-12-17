@@ -39,19 +39,32 @@ nav button:hover{background:#ffffff14;border-color:transparent;color:#fff}nav bu
 .voa{position:fixed;left:50%;top:42%;z-index:300;pointer-events:none;display:flex;align-items:center;gap:12px;padding:14px 22px 14px 16px;background:#fff;border:2px solid #2f8f4e;border-radius:20px;box-shadow:0 18px 44px #2e1a2e77;color:#2e1a2e;opacity:0}
 .voa svg{width:34px;height:34px;flex:none;fill:#2f8f4e;stroke:none}.voa svg path{fill:none;stroke:#fff;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 .voa b{display:block;font-size:19px;color:#1f6b38}.voa small{display:block;font-size:14px;color:var(--mut);font-weight:700}
-.db-kpi{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}.db-kpi>.db-hero{grid-column:span 2}.db-hero b{font-size:52px;line-height:1.05}
-.db-al svg{width:15px;height:15px;vertical-align:-2px;margin-right:4px;fill:none;stroke:#8a5a00;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.db-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:14px;margin-bottom:14px}.db-wide{grid-column:1/-1}
-.db-card{background:#fff;border:1.5px solid #d2a7c8;border-radius:18px;padding:14px 16px}.db-card h3{font-size:17px;color:#563054}.db-card .sub{color:var(--mut);font-size:14px;margin:2px 0 10px}
-.db-hd{display:flex;gap:10px;align-items:flex-start;justify-content:space-between}.db-f{display:flex;gap:8px;align-items:center;font-weight:700}.db-f select{width:auto}@media(max-width:560px){.db-rk{grid-template-columns:1fr 44px}.db-rk .db-t,.db-rk .db-mt{grid-column:1/-1;grid-row:2}.db-hero{grid-column:1/-1}.db-kpi>.db-hero{grid-column:1/-1}}
-.db-rk{display:grid;grid-template-columns:minmax(84px,190px) 1fr 44px;gap:10px;align-items:center;padding:5px 6px;border-radius:10px}.db-rk:hover,.db-rk:focus-visible{background:#f8f0f8}
-.db-n{font-weight:700;font-size:14.5px;color:#2e1a2e;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.db-v{text-align:right;font-size:17px;color:#563054}
-.db-t{height:14px;background:#f3e9f3;border-radius:0 7px 7px 0}.db-b{display:block;height:100%;min-width:3px;border-radius:0 7px 7px 0;background:var(--c);transition:filter .15s}.db-rk:hover .db-b,.db-rk:focus-visible .db-b{filter:brightness(1.1)}
-.db-mt{height:14px;border-radius:7px;background:color-mix(in srgb,var(--c) 22%,#fff);overflow:hidden}.db-mt i{display:block;height:100%;border-radius:7px;background:var(--c)}
-.db-cols{display:flex;height:210px;padding-top:24px}.db-col{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;border-radius:8px}.db-col:hover,.db-col:focus-visible{background:#f8f0f8}
-.db-cb{flex:1;width:100%;display:flex;align-items:flex-end;justify-content:center;border-bottom:1.5px solid #d2a7c8}.db-cb i{position:relative;display:block;width:62%;max-width:38px;min-height:2px;border-radius:4px 4px 0 0;background:#7d4a78;transition:filter .15s}.db-col:hover i,.db-col:focus-visible i{filter:brightness(1.15)}
-.db-cb em{position:absolute;left:50%;top:-20px;transform:translateX(-50%);font-style:normal;font-weight:800;font-size:13px;color:#563054}.db-col small{color:var(--mut);font-weight:700;font-size:12px;padding-top:4px}
-#dbtip{position:fixed;z-index:400;pointer-events:none;display:flex;flex-direction:column;gap:1px;max-width:min(300px,92vw);padding:7px 12px;border-radius:12px;background:#2e1a2e;color:#f2e4f3;font-size:13px;box-shadow:0 10px 24px #2e1a2e66}#dbtip strong{font-size:16px;color:#fff}#dbtip[hidden]{display:none}
+.dm{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:14px;margin-bottom:14px}.dm3{grid-column:span 3}.dm4{grid-column:span 4}.dm5{grid-column:span 5}.dm8{grid-column:span 8}.dm12{grid-column:1/-1}.dmr2{grid-row:span 2}
+.dk{background:linear-gradient(160deg,#4f2f4c,#381f37);border:1px solid #ffffff1f;border-radius:20px;padding:14px 16px;color:#f2e4f3;box-shadow:0 12px 26px -18px #2e1a2ecc,inset 0 1px 0 #ffffff1a}
+.dk h3{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#d2a7c8;font-weight:800;margin:0 0 10px}.dk .sub{color:#cdb3cb;font-size:14px;margin:0}.dk b{color:#fff}
+.db-dia{font-size:15px;font-weight:800;color:#d2a7c8;text-transform:uppercase;letter-spacing:.1em}.db-dia b{display:block;font-size:44px;line-height:1.05;letter-spacing:0;text-transform:none}
+.db-f{display:flex;flex-direction:column;gap:3px;margin-top:10px;font-size:12px;font-weight:800;color:#d2a7c8;text-transform:uppercase;letter-spacing:.1em}.db-f select{min-height:38px;background:#ffffff14;border-color:#ffffff33;color:#fff;font-weight:700;text-transform:none;letter-spacing:0}.db-f option{color:#2e1a2e}
+.db-big{font-size:60px;font-weight:800;line-height:1;color:#fff}.db-row{display:flex;align-items:center;gap:8px;margin-top:8px;flex-wrap:wrap}.db-mu{color:#cdb3cb;font-size:13.5px}
+.db-dt{display:inline-flex;align-items:center;gap:4px;padding:3px 10px 3px 6px;border-radius:14px;background:#ffffff1a;font-size:15px}.db-dt svg{width:16px;height:16px;fill:none;stroke:#f6c667;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.db-sp{display:block;width:100%;height:46px;margin-top:12px}
+.db-gg{display:block;width:100%;max-width:240px;margin:0 auto 6px}.db-gn{font:800 30px Nunito,sans-serif;fill:#fff}.db-gs{font:700 11px Nunito,sans-serif;fill:#cdb3cb}
+.db-st{display:grid;gap:8px}.db-st>div{display:grid;grid-template-columns:38px 1fr;grid-template-rows:auto auto;column-gap:12px;align-items:center;padding:8px 10px;border-radius:14px;background:#ffffff0f;font-size:13.5px;color:#cdb3cb;font-weight:700}
+.db-st svg{grid-row:span 2;width:38px;height:38px;padding:8px;border-radius:50%;background:#ffffff14;fill:none;stroke:#f2e4f3;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}.db-st b{font-size:28px;line-height:1.05}.db-st .al svg{stroke:#fbb315;background:#fbb31526}.db-st .al b{color:#fbb315}
+.db-rk{display:grid;grid-template-columns:1fr auto;gap:4px 10px;align-items:center;padding:6px 8px;border-radius:10px}.db-rk .db-t,.db-rk .db-mt{grid-column:1/-1;grid-row:2}.db-rk:hover,.db-rk:focus-visible{background:#ffffff12}
+.db-n{font-weight:700;font-size:14px;color:#f2e4f3;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.db-v{text-align:right;font-size:17px}
+.db-t,.db-mt{height:14px;background:#ffffff1a;border-radius:7px;overflow:hidden}.db-b{display:block;height:100%;min-width:3px;border-radius:0 7px 7px 0;background:var(--c);transition:filter .15s}.db-rk:hover .db-b,.db-rk:focus-visible .db-b{filter:brightness(1.12)}
+.db-mt i{display:block;height:100%;border-radius:7px;background:var(--c)}
+.db-seg{display:flex;gap:2px;height:54px;margin:6px 0 12px}.db-seg>div{display:grid;place-items:center;min-width:6px;font-weight:800;font-size:18px;border-radius:6px;cursor:default;transition:filter .15s}.db-seg>div:hover,.db-seg>div:focus-visible{filter:brightness(1.12)}
+.db-lg{display:flex;flex-wrap:wrap;gap:6px 16px;margin-bottom:8px;font-size:13.5px;color:#f2e4f3}.db-lg i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.db-hd{display:flex;gap:10px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap}.dk .s{background:#ffffff14;border-color:#ffffff33;color:#fff}
+.db-sgs{display:inline-flex;border:1px solid #ffffff33;border-radius:18px;overflow:hidden}.db-sgs button{min-height:32px;padding:2px 14px;border:0;border-radius:0;background:transparent;color:#f2e4f3;font-size:13.5px}.db-sgs button[aria-pressed=true]{background:#f2e4f3;color:#381f37}
+.db-ch{display:block;width:100%;height:auto;margin-top:4px}.db-gl{stroke:#ffffff1f;stroke-width:1}.db-ax{font:700 11px Nunito,sans-serif;fill:#cdb3cb}.db-vl{font:800 13px Nunito,sans-serif;fill:#fff}
+.db-dot{fill:#f6c667;stroke:#381f37;stroke-width:2}.db-cx{stroke:#f2e4f3;stroke-width:1;opacity:0}.db-pt{outline:none}.db-pt:hover .db-cx,.db-pt:focus-visible .db-cx{opacity:.6}.db-pt:hover .db-dot,.db-pt:focus-visible .db-dot{r:6.5}.db-pt:hover rect:not(.db-hit),.db-pt:focus-visible rect:not(.db-hit){filter:brightness(1.15)}
+.db-tb{overflow:auto}.db-tb table{width:100%;border-collapse:collapse;font-size:14px}.db-tb th,.db-tb td{padding:6px 10px;text-align:left;border-bottom:1px solid #ffffff1f}.db-tb th{color:#d2a7c8;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.db-regs{display:flex;flex-wrap:wrap;gap:8px}.db-regs span{display:inline-flex;align-items:baseline;gap:8px;padding:7px 14px;border-radius:14px;background:#ffffff14;font-weight:700}.db-regs b{font-size:18px}.db-regs small{color:#cdb3cb;font-size:13px}
+#dbtip{position:fixed;z-index:400;pointer-events:none;display:flex;flex-direction:column;gap:1px;max-width:min(300px,92vw);padding:7px 12px;border-radius:12px;background:#fff;color:#563054;font-size:13px;box-shadow:0 10px 24px #2e1a2e77}#dbtip strong{font-size:16px;color:#2e1a2e}#dbtip[hidden]{display:none}
+@media(max-width:1180px){.dm3{grid-column:span 6}.dm4,.dm5{grid-column:span 6}.dm8{grid-column:1/-1}.dmr2{grid-row:auto}}
+@media(max-width:640px){.dm3,.dm4,.dm5{grid-column:1/-1}.db-big{font-size:52px}}
 /* paisagem (desenhada em jardim.js) */
 .jardim{position:relative;margin-top:auto;flex:0 1 310px;min-height:0;border-radius:0 0 25px 25px;overflow:hidden;pointer-events:none;-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 30%);mask-image:linear-gradient(to bottom,transparent 0,#000 30%)}
 .jardim canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
@@ -206,8 +219,8 @@ const alt=()=>$$('.cel textarea').forEach(t=>{t.style.height='auto';t.style.heig
 const pintaM=()=>{$('#sel').innerHTML=painel();$$('.cel').forEach(c=>{const p=acha(c.dataset.c);if(!p)return;c.classList.toggle('on',p.id===msel);c.classList.toggle('vz',!p.nome);c.querySelector('.tt').innerHTML=tagM(p);c.querySelector('[data-m=obs]').value=p.obs});alt();contagem()};
 const muda=(p,fn)=>{hist.push(foto());if(hist.length>40)hist.shift();fn(p);if(p.nome&&!S.pac.includes(p)){S.pac.push(p);br4[mset]=br4[mset].filter(x=>x!==p)}grava();pintaM()};
 const folhaSetor=()=>{const st=setor(mset);return `<h1>Mapa de dietas, ${br(hoje())}</h1><div class="lg"><p><b>Setor:</b> ${S.setores.map(s=>`<span class="${s.id===mset?'sim':'nao'}" style="--c:${E(s.cor)}"><span class="bo"></span>${E(s.nome)}</span>`).join(' ')}</p><p><b>Amarelo:</b> <span class="y">SOPA</span> e <span class="y">PASTOSA</span> &nbsp;&nbsp; <b>Verde:</b> <span class="g">água de coco</span></p></div><div class="et se">${celulas(mset).map(p=>`<div><h4><span class="bo" style="--c:${E(st.cor)}"></span>${E(p.leito)}</h4>${p.nome?corpo({...p,leito:''}):'<p class="br">Nome:</p><p class="br">Dieta:</p><p class="br">Obs.:</p>'}</div>`).join('')}</div>`+(S.ext.some(x=>x.setor===mset)?etiquetas([],S.ext.filter(x=>x.setor===mset),''):'')};
-/* dashboard: o dia de forma visual */
-let dPer=14,dTab=false;
+/* dashboard: o dia de forma visual, em blocos escuros */
+let dPer=14,dView='total';
 const dbTip=document.createElement('div');dbTip.id='dbtip';dbTip.hidden=true;document.body.append(dbTip);
 const dbMostra=el=>{const[v,...l]=String(el.dataset.tip).split('|');dbTip.replaceChildren();const a=document.createElement('strong'),b=document.createElement('span');a.textContent=v;b.textContent=l.join('|');dbTip.append(a,b);dbTip.hidden=false;
  const r=el.getBoundingClientRect(),w=dbTip.offsetWidth;dbTip.style.left=Math.max(8,Math.min(innerWidth-w-8,r.left+r.width/2-w/2))+'px';dbTip.style.top=Math.max(8,r.top-dbTip.offsetHeight-8)+'px'};
@@ -215,34 +228,64 @@ document.addEventListener('pointerover',e=>{const m=e.target.closest?.('[data-ti
 document.addEventListener('pointerout',e=>{if(e.target.closest?.('[data-tip]'))dbTip.hidden=true});
 document.addEventListener('focusin',e=>{const m=e.target.closest?.('[data-tip]');if(m)dbMostra(m)});
 document.addEventListener('focusout',()=>dbTip.hidden=true);
+const SVGI={ext:'<path d="M4 7h16M4 12h16M4 17h10"/>',sopa:'<path d="M4 11h16a8 8 0 0 1-16 0zM9 6c0-1.5 1.5-1.5 1.5-3M14 6c0-1.5 1.5-1.5 1.5-3"/>',coco:'<circle cx="12" cy="13" r="8"/><path d="M12 5V2M9 11.5h.01M13.5 10.5h.01M11 15h.01"/>',alta:'<path d="M10 4H5v16h5M10 12h10M16 8l4 4-4 4"/>',al:'<path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.5"/>',up:'<path d="M12 19V5M6 11l6-6 6 6"/>',dn:'<path d="M12 5v14M6 13l6 6 6-6"/>',eq:'<path d="M5 12h14"/>'};
+const ico=k=>`<svg viewBox="0 0 24 24" aria-hidden="true">${SVGI[k]}</svg>`;
+const curva=P=>{if(P.length<2)return'';let d=`M${P[0][0].toFixed(1)} ${P[0][1].toFixed(1)}`;for(let i=0;i<P.length-1;i++){const a=P[i-1]||P[i],b=P[i],c=P[i+1],e=P[i+2]||c;d+=`C${(b[0]+(c[0]-a[0])/6).toFixed(1)} ${(b[1]+(c[1]-a[1])/6).toFixed(1)} ${(c[0]-(e[0]-b[0])/6).toFixed(1)} ${(c[1]-(e[1]-b[1])/6).toFixed(1)} ${c[0].toFixed(1)} ${c[1].toFixed(1)}`}return d};
 const dbBars=(rows,vazio)=>{if(!rows.length)return `<p class="sub">${vazio}</p>`;const mx=Math.max(1,...rows.map(r=>r.v));
  return rows.map(r=>`<div class="db-rk" tabindex="0" data-tip="${E(r.tip)}"><span class="db-n">${E(r.n)}</span><div class="db-t"><i class="db-b" style="width:${r.v/mx*100}%;--c:${E(r.c)}"></i></div><b class="db-v">${r.v}</b></div>`).join('')};
+const lerpC=(a,b,t)=>'#'+[0,2,4].map(k=>Math.round(parseInt(a.substr(1+k,2),16)*(1-t)+parseInt(b.substr(1+k,2),16)*t).toString(16).padStart(2,'0')).join('');
+const claro=h=>(parseInt(h.substr(1,2),16)*.299+parseInt(h.substr(3,2),16)*.587+parseInt(h.substr(5,2),16)*.114)>150;
 const dashTela=()=>{
- const P=S.pac,tot=P.length,X=S.ext.reduce((a,x)=>a+x.qtd,0),AL=alertas().length,rn=nref(ref).nome;
- const altas=S.saidas.filter(x=>String(x.em).startsWith(br(hoje()))).length,sopa=P.filter(p=>p.sopa?.includes(ref)).length,coco=P.filter(p=>COCO.test(p.obs)).length;
- const pct=n=>tot?Math.round(n/tot*100):0;
- const kpi=`<div class="st db-kpi"><div class="db-hero"><b>${tot}</b>Pacientes hoje</div><div><b>${X}</b>Extras</div><div><b>${sopa}</b>Sopa, ${E(rn)}</div><div><b>${coco}</b>Água de coco</div><div><b>${altas}</b>Altas hoje</div><div class="db-al" style="--c:#fbb315"><b>${AL}</b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.5"/></svg>A conferir</div></div>`;
- const sets=S.setores.map(s=>({n:s.nome,v:P.filter(p=>p.setor===s.id).length,c:s.cor})).sort((a,b)=>b.v-a.v).map(r=>({...r,tip:`${r.v} ${r.v===1?'paciente':'pacientes'} (${pct(r.v)}%)|${r.n}`}));
- const cnt=(L,f)=>{const m=new Map();for(const p of P)for(const k of f(p))m.set(k,(m.get(k)||0)+1);return[...m].map(([n,v])=>({n,v})).sort((a,b)=>b.v-a.v)};
- const dietas=cnt(P,p=>[p.cons||'Sem dieta definida']).map(r=>({...r,c:r.n==='Sem dieta definida'?'#fbb315':'#7d4a78',tip:`${r.v} ${r.v===1?'paciente':'pacientes'} (${pct(r.v)}%)|${r.n}`}));
- const restr=cnt(P,p=>p.restr||[]).map(r=>({...r,c:'#7d4a78',tip:`${r.v} ${r.v===1?'paciente':'pacientes'} (${pct(r.v)}%)|${r.n}`}));
- /* retirada da refeição escolhida */
- const its=itens(),R=S.ret[hoje()+'|'+ref]||{it:{}},soma=l=>l.reduce((a,i)=>a+(i.q||1),0);
- const ret=S.setores.map(s=>{const l=its.filter(i=>i.setor===s.id),t=soma(l),f=soma(l.filter(i=>R.it[i.id]));return{s,t,f}}).filter(r=>r.t);const rt=ret.reduce((a,r)=>a+r.t,0),rf=ret.reduce((a,r)=>a+r.f,0);
- const meters=ret.length?ret.map(r=>`<div class="db-rk db-mr" tabindex="0" data-tip="${r.f} de ${r.t} retiradas|${E(r.s.nome)}"><span class="db-n">${E(r.s.nome)}</span><div class="db-mt" style="--c:${E(r.s.cor)}"><i style="width:${r.t?r.f/r.t*100:0}%"></i></div><b class="db-v">${r.f}/${r.t}</b></div>`).join(''):'<p class="sub">Nenhuma dieta para retirar nesta refeição.</p>';
- /* evolução pelos registros do histórico */
- const H=S.hist||[],dias=[...new Set(H.map(x=>x.dia))].slice(0,dPer).reverse();
- const pts=dias.map(d=>{const e=H.find(x=>x.dia===d);return{d,n:e.pac.length,x:e.ext.reduce((a,y)=>a+y.qtd,0),reg:H.filter(y=>y.dia===d).length,se:e.setores.map(t=>[t.nome,e.pac.filter(q=>q.setor===t.id).length])}});
- const mx=Math.max(1,...pts.map(q=>q.n));let trend;
- if(!pts.length)trend='<p class="sub">Ainda não há registros. Use <b>Registrar no histórico</b> no Mapa e a evolução aparece aqui.</p>';
- else if(dTab){const nomes=S.setores.map(t=>t.nome);trend=`<div class="sc"><table><tr><th>Dia</th><th>Registros</th><th>Pacientes</th>${nomes.map(n=>`<th>${E(n)}</th>`).join('')}<th>Extras</th></tr>${[...pts].reverse().map(q=>`<tr><td>${br(q.d)}</td><td>${q.reg}</td><td>${q.n}</td>${nomes.map(n=>`<td>${q.se.find(z=>z[0]===n)?.[1]??'-'}</td>`).join('')}<td>${q.x}</td></tr>`).join('')}</table></div>`}
- else trend=`<div class="db-cols">${pts.map((q,i)=>{const mostra=i===0||i===pts.length-1||q.n===mx;return `<div class="db-col" tabindex="0" data-tip="${q.n} ${q.n===1?'paciente':'pacientes'}, ${q.x} extras|${br(q.d)}${q.reg>1?' (último de '+q.reg+' registros)':''}: ${q.se.map(z=>z[0].toLowerCase()+' '+z[1]).join(', ')}"><div class="db-cb"><i style="height:${q.n/mx*100}%">${mostra?`<em>${q.n}</em>`:''}</i></div><small>${br(q.d).slice(0,5)}</small></div>`}).join('')}</div>`;
- return `<div class="bar"><label class="db-f">Refeição: ${selRef()}</label><label class="db-f">Evolução: <select id="dper" aria-label="Quantos dias mostrar">${[7,14,30].map(n=>`<option value="${n}" ${n===dPer?'selected':''}>últimos ${n} dias com registro</option>`).join('')}</select></label></div>`+kpi+
- `<div class="db-grid"><section class="db-card"><h3>Pacientes por setor</h3><p class="sub">Hoje, ${tot} ${tot===1?'paciente':'pacientes'} no mapa</p>${dbBars(sets,'')}</section>`+
- `<section class="db-card"><h3>Retirada de dietas</h3><p class="sub">${E(rn)}: ${rf} de ${rt} retiradas</p>${meters}</section>`+
- `<section class="db-card"><h3>Tipo de dieta</h3><p class="sub">Quantos pacientes em cada tipo</p>${dbBars(dietas,'Sem pacientes no mapa.')}</section>`+
- `<section class="db-card"><h3>Restrições</h3><p class="sub">Um paciente pode ter mais de uma</p>${dbBars(restr,'Nenhuma restrição marcada.')}</section>`+
- `<section class="db-card db-wide"><div class="db-hd"><div><h3>Evolução de pacientes</h3><p class="sub">Último registro de cada dia do histórico</p></div>${pts.length?`<button class="s" data-a="dtab">${dTab?'Ver gráfico':'Ver tabela'}</button>`:''}</div>${trend}</section></div>`};
+ const P=S.pac,tot=P.length,X=S.ext.reduce((a,x)=>a+x.qtd,0),AL=alertas().length,rn=nref(ref).nome,hj=hoje();
+ const altas=S.saidas.filter(x=>String(x.em).startsWith(br(hj))).length,sopa=P.filter(p=>p.sopa?.includes(ref)).length,coco=P.filter(p=>COCO.test(p.obs)).length;
+ const pct=n=>tot?Math.round(n/tot*100):0,pl=n=>n===1?'paciente':'pacientes';
+ const H=S.hist||[],todos=[...new Set(H.map(x=>x.dia))];
+ const dias=todos.slice(0,dPer).reverse();
+ const pts=dias.map(d=>{const e=H.find(x=>x.dia===d);return{d,n:e.pac.length,x:e.ext.reduce((a,y)=>a+y.qtd,0),reg:H.filter(y=>y.dia===d).length,se:e.setores.map(t=>({n:t.nome,c:t.cor,v:e.pac.filter(q=>q.setor===t.id).length}))}});
+ /* comparação com o último dia anterior registrado */
+ const ant=todos.find(d=>d<hj),antN=ant?H.find(x=>x.dia===ant).pac.length:null,dl=antN==null?null:tot-antN;
+ const delta=dl==null?'<span class="db-mu">Sem dia anterior no histórico</span>':`<span class="db-dt ${dl>0?'up':dl<0?'dn':'eq'}">${ico(dl>0?'up':dl<0?'dn':'eq')}<b>${dl>0?'+':''}${dl}</b></span><span class="db-mu">em relação a ${br(ant).slice(0,5)}</span>`;
+ const sp=pts.slice(-7).map(q=>q.n);let spark='';if(sp.length>1){const m=Math.max(...sp,1),n0=Math.min(...sp),w=200,h=38,xy=sp.map((v,i)=>[i*w/(sp.length-1),h-4-(h-8)*((v-n0)/Math.max(1,m-n0))]);spark=`<svg class="db-sp" viewBox="0 0 ${w} ${h}" aria-hidden="true"><path d="${curva(xy)}L${w} ${h}L0 ${h}Z" fill="#b48fd033"/><path d="${curva(xy)}" fill="none" stroke="#d2a7c8" stroke-width="2" stroke-linecap="round"/><circle cx="${xy.at(-1)[0]}" cy="${xy.at(-1)[1]}" r="3.5" fill="#f6c667"/></svg>`}
+ /* retirada */
+ const its=itens(),R=S.ret[hj+'|'+ref]||{it:{}},soma=l=>l.reduce((a,i)=>a+(i.q||1),0);
+ const ret=S.setores.map(s=>{const l=its.filter(i=>i.setor===s.id);return{s,t:soma(l),f:soma(l.filter(i=>R.it[i.id]))}}).filter(r=>r.t),rt=ret.reduce((a,r)=>a+r.t,0),rf=ret.reduce((a,r)=>a+r.f,0),rp=rt?Math.round(rf/rt*100):0;
+ const gauge=`<svg class="db-gg" viewBox="0 0 200 112" role="img" aria-label="${rp}% das dietas retiradas"><path d="M20 100A80 80 0 0 1 180 100" fill="none" stroke="#ffffff1f" stroke-width="16" stroke-linecap="round"/><path d="M20 100A80 80 0 0 1 180 100" pathLength="100" fill="none" stroke="#f6c667" stroke-width="16" stroke-linecap="round" stroke-dasharray="${rp} 100"/><text x="100" y="86" text-anchor="middle" class="db-gn">${rp}%</text><text x="100" y="106" text-anchor="middle" class="db-gs">${rf} de ${rt} retiradas</text></svg>`;
+ const meters=ret.map(r=>`<div class="db-rk db-mr" tabindex="0" data-tip="${r.f} de ${r.t} retiradas|${E(r.s.nome)}"><span class="db-n">${E(r.s.nome)}</span><div class="db-mt" style="--c:${E(r.s.cor)}"><i style="width:${r.f/r.t*100}%"></i></div><b class="db-v">${r.f}/${r.t}</b></div>`).join('');
+ /* setores, dietas, restrições */
+ const sets=S.setores.map(s=>({n:s.nome,v:P.filter(p=>p.setor===s.id).length,c:s.cor})).sort((a,b)=>b.v-a.v).map(r=>({...r,tip:`${r.v} ${pl(r.v)} (${pct(r.v)}%)|${r.n}`}));
+ const cnt=f=>{const m=new Map();for(const p of P)for(const k of f(p))m.set(k,(m.get(k)||0)+1);return m};
+ const dm=cnt(p=>[p.cons||'Sem dieta definida']),ordem=[...S.cons,...[...dm.keys()].filter(k=>!S.cons.includes(k)&&k!=='Sem dieta definida'),'Sem dieta definida'].filter(k=>dm.get(k));
+ const nd=ordem.filter(k=>k!=='Sem dieta definida').length;let q=0;
+ const seg=ordem.map(k=>{const v=dm.get(k),c=k==='Sem dieta definida'?'#fbb315':lerpC('#f2e4f3','#9a63a0',nd>1?(q++)/(nd-1):0);return{n:k,v,c}});
+ const dieta=tot?`<div class="db-seg">${seg.map(g=>`<div tabindex="0" style="flex:${g.v};background:${g.c};color:${claro(g.c)?'#2e1a2e':'#fff'}" data-tip="${E(`${g.v} ${pl(g.v)} (${pct(g.v)}%)|${g.n}`)}">${g.v/tot>.08?g.v:''}</div>`).join('')}</div><div class="db-lg">${seg.map(g=>`<span><i style="background:${g.c}"></i>${E(g.n)} <b>${g.v}</b></span>`).join('')}</div>`:'<p class="sub">Sem pacientes no mapa.</p>';
+ const rm=cnt(p=>p.restr||[]),restr=[...rm].map(([n,v])=>({n,v,c:'#d2a7c8',tip:`${v} ${pl(v)} (${pct(v)}%)|${n}`})).sort((a,b)=>b.v-a.v);
+ /* registros de hoje */
+ const hojeR=H.filter(x=>x.dia===hj);
+ const regs=hojeR.length?`<div class="db-regs">${[...hojeR].reverse().map(e=>`<span><b>${e.hora}</b>${E(nrf(e))}<small>${e.pac.length} ${pl(e.pac.length)}</small></span>`).join('')}</div>`:'<p class="sub">Nada registrado hoje ainda. Use <b>Registrar no histórico</b> no Mapa.</p>';
+ /* evolução */
+ const nx=v=>{const m=Math.max(4,v),st=m<=10?2:m<=50?10:20;return Math.ceil(m/st)*st};
+ const W=640,Ht=210,L=34,Rg=24,T=16,B=26,n=pts.length,mx=nx(Math.max(0,...pts.map(z=>z.n))),band=(W-L-Rg)/Math.max(n,1);
+ const yv=v=>T+(Ht-T-B)*(1-v/mx),xi=i=>n===1?L+(W-L-Rg)/2:L+i*(W-L-Rg)/(n-1),xc=i=>L+band*(i+.5);
+ const grade=[0,mx/2,mx].map(v=>`<line x1="${L}" x2="${W-Rg}" y1="${yv(v)}" y2="${yv(v)}" class="db-gl"/><text x="${L-6}" y="${yv(v)+4}" text-anchor="end" class="db-ax">${v}</text>`).join('');
+ const pas=Math.max(1,Math.ceil(n/10)),eixo=i=>i%pas===0||i===n-1?`<text x="${view==='setor'?xc(i):xi(i)}" y="${Ht-8}" text-anchor="middle" class="db-ax">${br(pts[i].d).slice(0,5)}</text>`:'';
+ var view=dView;let evo;
+ if(!n)evo='<p class="sub">Ainda não há registros. Use <b>Registrar no histórico</b> no Mapa e a evolução aparece aqui.</p>';
+ else if(view==='tab'){const nomes=S.setores.map(t=>t.nome);evo=`<div class="db-tb"><table><tr><th>Dia</th><th>Registros</th><th>Pacientes</th>${nomes.map(x=>`<th>${E(x)}</th>`).join('')}<th>Extras</th></tr>${[...pts].reverse().map(z=>`<tr><td>${br(z.d)}</td><td>${z.reg}</td><td>${z.n}</td>${nomes.map(x=>`<td>${z.se.find(y=>y.n===x)?.v??'-'}</td>`).join('')}<td>${z.x}</td></tr>`).join('')}</table></div>`}
+ else if(view==='setor'){const lg=`<div class="db-lg">${S.setores.map(t=>`<span><i style="background:${E(t.cor)}"></i>${E(t.nome)}</span>`).join('')}</div>`;
+  const bw=Math.min(34,band*.62);evo=lg+`<svg class="db-ch" viewBox="0 0 ${W} ${Ht}">${grade}${pts.map((z,i)=>{let acc=0;const col=z.se.map(g=>{const y1=yv(acc),y2=yv(acc+g.v);acc+=g.v;const h=y1-y2;return h>2?`<rect x="${xc(i)-bw/2}" y="${y2+1}" width="${bw}" height="${h-2}" rx="2" fill="${E(g.c)}"/>`:''}).join('');return `<g class="db-pt" tabindex="0" data-tip="${E(`${z.n} ${pl(z.n)}, ${z.x} extras|${br(z.d)}: ${z.se.map(g=>g.n.toLowerCase()+' '+g.v).join(', ')}`)}"><rect x="${xc(i)-band/2}" y="${T}" width="${band}" height="${Ht-T-B}" fill="transparent" class="db-hit"/>${col}</g>`+eixo(i)}).join('')}</svg>`}
+ else{const XY=pts.map((z,i)=>[xi(i),yv(z.n)]),base=yv(0);
+  evo=`<svg class="db-ch" viewBox="0 0 ${W} ${Ht}"><defs><linearGradient id="dga" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b48fd0" stop-opacity=".5"/><stop offset="1" stop-color="#b48fd0" stop-opacity="0"/></linearGradient></defs>${grade}${n>1?`<path d="${curva(XY)}L${XY.at(-1)[0]} ${base}L${XY[0][0]} ${base}Z" fill="url(#dga)"/><path d="${curva(XY)}" fill="none" stroke="#d2a7c8" stroke-width="2.5" stroke-linecap="round"/>`:''}${pts.map((z,i)=>`<g class="db-pt" tabindex="0" data-tip="${E(`${z.n} ${pl(z.n)}, ${z.x} extras|${br(z.d)}${z.reg>1?' (último de '+z.reg+' registros)':''}`)}"><rect x="${xi(i)-Math.max(12,(W-L-Rg)/Math.max(n,2)/2)}" y="${T}" width="${Math.max(24,(W-L-Rg)/Math.max(n,2))}" height="${Ht-T-B}" fill="transparent" class="db-hit"/><line x1="${xi(i)}" x2="${xi(i)}" y1="${T}" y2="${base}" class="db-cx"/><circle cx="${xi(i)}" cy="${yv(z.n)}" r="${i===n-1?5:3.5}" class="db-dot"/></g>${eixo(i)}${i===n-1||z.n===Math.max(...pts.map(w=>w.n))&&i===pts.findIndex(w=>w.n===z.n)?`<text x="${xi(i)}" y="${yv(z.n)-10}" text-anchor="middle" class="db-vl">${z.n}</text>`:''}`).join('')}</svg>`}
+ const sg=(v,t)=>`<button type="button" data-a="dview" data-v="${v}" aria-pressed="${dView===v}">${t}</button>`;
+ return `<div class="dm">`+
+ `<section class="dk dm3"><h3>Dashboard</h3><div class="db-dia">${dsem(hj).slice(0,3)}<b>${br(hj).slice(0,5)}</b></div><label class="db-f">Refeição ${selRef()}</label><label class="db-f">Evolução <select id="dper" aria-label="Quantos dias mostrar">${[7,14,30].map(v=>`<option value="${v}" ${v===dPer?'selected':''}>últimos ${v} dias</option>`).join('')}</select></label></section>`+
+ `<section class="dk dm3"><h3>Pacientes hoje</h3><div class="db-big">${tot}</div><div class="db-row">${delta}</div>${spark}</section>`+
+ `<section class="dk dm3 dmt"><h3>Retirada, ${E(rn)}</h3>${rt?gauge+meters:'<p class="sub">Nenhuma dieta para retirar nesta refeição.</p>'}</section>`+
+ `<section class="dk dm3 dmr2"><h3>Resumo do dia</h3><div class="db-st"><div>${ico('ext')}<b>${X}</b>Extras</div><div>${ico('sopa')}<b>${sopa}</b>Sopa, ${E(rn)}</div><div>${ico('coco')}<b>${coco}</b>Água de coco</div><div>${ico('alta')}<b>${altas}</b>Altas hoje</div><div class="al">${ico('al')}<b>${AL}</b>A conferir</div></div></section>`+
+ `<section class="dk dm4"><h3>Pacientes por setor</h3>${dbBars(sets,'')}</section>`+
+ `<section class="dk dm5"><h3>Tipo de dieta</h3>${dieta}</section>`+
+ `<section class="dk dm8"><div class="db-hd"><h3>Evolução de pacientes</h3><div class="db-sgs" role="group" aria-label="Tipo de gráfico">${sg('total','Total')}${sg('setor','Por setor')}${sg('tab','Tabela')}</div></div>${evo}</section>`+
+ `<section class="dk dm4"><h3>Restrições</h3>${dbBars(restr,'Nenhuma restrição marcada.')}</section>`+
+ `<section class="dk dm12"><div class="db-hd"><h3>Registros de hoje</h3><button class="s" data-t="historico">Abrir histórico</button></div>${regs}</section></div>`};
 /* telas */
 const selRef=()=>`<select id="ref" aria-label="Refeição">${S.refs.map(r=>`<option value="${r.id}" ${r.id===ref?'selected':''}>${E(r.nome)}${r.h?' '+hh(r.h):''}</option>`).join('')}</select>`;
 const T={
@@ -355,7 +398,7 @@ const poeAc=(s,n,f=ref)=>{const A=S.acomp??={};for(const x of Object.keys(A))if(
 const pegaRet=()=>{const k=hoje()+'|'+ref;for(const x of Object.keys(S.ret).sort().slice(0,-150))delete S.ret[x];return S.ret[k]??={it:{},quem:{}}};
 
 /* eventos */
-const A={fecha:()=>D.close(),desfaz,dtab:()=>{dTab=!dTab;tela()},hdia:b=>{hDia=b.dataset.d;hEnt=null;tela();scrollTo(0,0)},hent:b=>{hEnt=b.dataset.i;tela();scrollTo(0,0)},hvolta:()=>{hDia=hEnt=null;tela()},hdel:b=>{const d=b.dataset.d;mut(()=>{S.hist=(S.hist||[]).filter(x=>x.dia!==d);S.log=(S.log||[]).filter(x=>x.dia!==d);if(hDia===d)hDia=null;hEnt=null;pulaLog=true},`${br(d)} excluído do histórico.`)},hdele:b=>{const i=b.dataset.i;mut(()=>{S.hist=(S.hist||[]).filter(x=>x.id!==i);hEnt=null;pulaLog=true},'Registro excluído do histórico.')},hreg:()=>{mut(()=>regHist('Registro manual',ref),'Mapa guardado no histórico.');voa(`Registro manual, ${S.pac.length} pacientes`)},novo:b=>{const s=b.dataset.s||S.setores[0].id;fPac(vazioP(s),true)},edita:b=>fPac(S.pac.find(p=>p.id===b.dataset.i)),
+const A={fecha:()=>D.close(),desfaz,dview:b=>{dView=b.dataset.v;tela()},hdia:b=>{hDia=b.dataset.d;hEnt=null;tela();scrollTo(0,0)},hent:b=>{hEnt=b.dataset.i;tela();scrollTo(0,0)},hvolta:()=>{hDia=hEnt=null;tela()},hdel:b=>{const d=b.dataset.d;mut(()=>{S.hist=(S.hist||[]).filter(x=>x.dia!==d);S.log=(S.log||[]).filter(x=>x.dia!==d);if(hDia===d)hDia=null;hEnt=null;pulaLog=true},`${br(d)} excluído do histórico.`)},hdele:b=>{const i=b.dataset.i;mut(()=>{S.hist=(S.hist||[]).filter(x=>x.id!==i);hEnt=null;pulaLog=true},'Registro excluído do histórico.')},hreg:()=>{mut(()=>regHist('Registro manual',ref),'Mapa guardado no histórico.');voa(`Registro manual, ${S.pac.length} pacientes`)},novo:b=>{const s=b.dataset.s||S.setores[0].id;fPac(vazioP(s),true)},edita:b=>fPac(S.pac.find(p=>p.id===b.dataset.i)),
 ext:b=>fExt(b.dataset.i?S.ext.find(x=>x.id===b.dataset.i):{setor:b.dataset.s,qtd:1,cons:'BRANDA',restr:[]}),delx:b=>{D.close();mut(()=>S.ext=S.ext.filter(x=>x.id!==b.dataset.i),'Extra removida.')},
 alta:b=>{const p=S.pac.find(p=>p.id===b.dataset.i);mut(()=>{S.pac=S.pac.filter(x=>x!==p);S.saidas.unshift({p,em:br(hoje())+' '+hora()});S.saidas.length=Math.min(S.saidas.length,60)},`Alta de ${p.nome}.`)},
 volta:b=>mut(()=>{const i=S.saidas.findIndex(x=>x.p.id===b.dataset.i);S.pac.push(S.saidas.splice(i,1)[0].p)},'Paciente de volta ao mapa.'),limpa:()=>mut(()=>S.saidas=[],'Lista apagada.'),
