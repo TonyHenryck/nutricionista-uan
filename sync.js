@@ -3,7 +3,7 @@
 (()=>{
 const cfg=window.SUPABASE_CONFIG||{};
 const ok=cfg.url&&cfg.anonKey&&!/SEU-PROJETO|SUA-ANON/.test(cfg.url+cfg.anonKey)&&window.supabase;
-const ROW='principal',CLIENT=Math.random().toString(36).slice(2);
+let ROW='principal';const CLIENT=Math.random().toString(36).slice(2);
 const N={ativo:!!ok,salvar(){},iniciar(){}};
 window.Nuvem=N;
 if(!ok){console.info('Supabase não configurado: modo local.');return}
@@ -48,6 +48,7 @@ N.iniciar=async(get,set)=>{getS=get;setS=set;
   let{data:{session}}=await sb.auth.getSession();if(!session)await login();
   ({data:{session}}=await sb.auth.getSession());
   await window.Areas?.escolher({email:session?.user?.email,sair:async()=>{await sb.auth.signOut();try{sessionStorage.removeItem('mapa-area')}catch{}location.reload()}});
+  {const ar=window.Areas?.atual?.()||'upa';if(ar!==(window.__AREA||'upa')){location.reload();return}ROW=ar==='mat'?'maternidade':'principal'}
   addEventListener('online',()=>{espera=0;temPend()?enviar():conectar()});
   document.addEventListener('visibilitychange',()=>{if(!document.hidden&&temPend())enviar()});
   await conectar()};
