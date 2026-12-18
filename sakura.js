@@ -1,6 +1,7 @@
 /* Pétalas de cerejeira levadas pelo vento no cabeçalho. Desenhado em canvas, sem imagens. */
 (()=>{
 const cv=document.getElementById('sk');if(!cv)return;
+try{if(JSON.parse(localStorage.getItem('mapa-aparencia')||'{}').cab===false)return}catch{}
 /* Na Maternidade o cabeçalho tem o gatinho (gato.js) no lugar das pétalas. */
 try{if(sessionStorage.getItem('mapa-area')==='mat'&&window.montaGato){window.montaGato(cv);return}}catch{}
 const ctx=cv.getContext('2d');
