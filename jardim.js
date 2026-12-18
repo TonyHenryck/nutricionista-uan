@@ -97,5 +97,5 @@ const ro=new ResizeObserver(()=>{if(mede())quadro((performance.now()-t0)/1000)})
 reduz.addEventListener('change',()=>{corre=false;inicia()});
 inicia();
 return()=>{corre=false;ro.disconnect()}};
-window.montaJardim=monta;monta(document.getElementById('jd'));
+window.montaJardim=monta;{let on=true;try{on=JSON.parse(localStorage.getItem('mapa-aparencia')||'{}').menu!==false}catch{}if(on)monta(document.getElementById('jd'))}
 })();
