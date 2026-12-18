@@ -1,7 +1,7 @@
 /* Paisagem do menu lateral: montanhas com neblina e um campo de flores rosas ao vento.
    Tudo desenhado em canvas (sem imagens): o fundo é pintado uma vez, só as flores se mexem. */
 (()=>{
-const cv=document.getElementById('jd');if(!cv)return;
+const monta=cv=>{if(!cv)return null;
 const ctx=cv.getContext('2d');
 const reduz=matchMedia('(prefers-reduced-motion:reduce)');
 const mulberry=s=>()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
@@ -93,7 +93,9 @@ function laco(agora){
 function inicia(){
   if(!mede())return;quadro(0);
   if(!reduz.matches&&!corre){corre=true;requestAnimationFrame(laco)}}
-new ResizeObserver(()=>{if(mede())quadro((performance.now()-t0)/1000)}).observe(cv.parentElement);
+const ro=new ResizeObserver(()=>{if(mede())quadro((performance.now()-t0)/1000)});ro.observe(cv.parentElement);
 reduz.addEventListener('change',()=>{corre=false;inicia()});
 inicia();
+return()=>{corre=false;ro.disconnect()}};
+window.montaJardim=monta;monta(document.getElementById('jd'));
 })();
