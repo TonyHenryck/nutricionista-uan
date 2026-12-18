@@ -5,7 +5,8 @@
 const KEY='mapa-area';
 const AREAS=[
   {id:'upa',nome:'UPA',sub:'Mapa de dietas',ativa:true},
-  {id:'mat',nome:'MATERNIDADE',sub:'Mapa de dietas',ativa:true}
+  {id:'mat',nome:'MATERNIDADE',sub:'Mapa de dietas',ativa:true},
+  {id:'cmp',nome:'COMPRAS',sub:'Planejar compras',ativa:true}
 ];
 const reduz=matchMedia('(prefers-reduced-motion:reduce)');
 const mulberry=s=>()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
@@ -67,18 +68,38 @@ function cenaSakura(cv){
   return()=>{corre=false;ro.disconnect()};
 }
 
+/* ---------- cena: feira (toldo, frutas e legumes, etiquetas de preço) ---------- */
+function cenaFeira(cv){
+  const ctx=cv.getContext('2d');let W=0,H=0,dpr=1,bg=null,tags=[],corre=false,ultimo=0,t0=performance.now();
+  function monta(){bg=document.createElement('canvas');bg.width=W*dpr;bg.height=H*dpr;const g=bg.getContext('2d');g.scale(dpr,dpr);const R=mulberry(9);
+    const f=g.createLinearGradient(0,0,0,H);f.addColorStop(0,'#fbe2b3');f.addColorStop(.55,'#f3bd7e');f.addColorStop(1,'#8a5a3e');g.fillStyle=f;g.fillRect(0,0,W,H);
+    const n=Math.max(6,Math.round(W/46)),w=W/n;for(let i=0;i<n;i++){g.fillStyle=i%2?'#fff7ea':'#d9494a';g.beginPath();g.moveTo(i*w,0);g.lineTo((i+1)*w,0);g.lineTo((i+1)*w,H*.16);g.arc((i+.5)*w,H*.16,w/2,0,Math.PI);g.closePath();g.fill()}
+    for(const y of[.66,.9]){g.fillStyle='#7a4a2f';g.fillRect(0,H*y,W,H*.05);g.fillStyle='#a3693f';g.fillRect(0,H*y,W,H*.014);g.fillStyle='#00000026';g.fillRect(0,H*y+H*.05,W,H*.02)}
+    const tipos=[['#d8403a','#ff8a80'],['#f29a2e','#ffd28a'],['#f4d03f','#fff3a3'],['#6fae4a','#b5e08a'],['#e0533c','#ff9e8a'],['#8a3f8f','#d08ad6']];
+    for(const[y,linhas]of[[.66,3],[.9,3]]){for(let l=linhas-1;l>=0;l--){const yy=H*y-l*H*.045-H*.02,r=Math.max(6,W*.018)*(1-l*.08);for(let x=-r;x<W+r;x+=r*1.55){const[c,h]=tipos[(R()*tipos.length)|0];g.fillStyle=c;g.beginPath();g.arc(x+(l%2)*r*.8,yy,r,0,6.283);g.fill();g.fillStyle=h;g.beginPath();g.arc(x+(l%2)*r*.8-r*.3,yy-r*.32,r*.28,0,6.283);g.fill()}}}
+    const nt=Math.max(3,Math.round(W/150));tags=Array.from({length:nt},(_,i)=>({x:W*(.1+.8*(i+R()*.6)/nt),ph:R()*6.28,t:'R$ '+(1+(R()*9|0))+','+(['90','50','99','49','79'][(R()*5)|0])}))}
+  function medir(){const p=cv.parentElement;if(!p||!p.clientWidth||!p.clientHeight)return false;const w=p.clientWidth,h=p.clientHeight,d=Math.min(devicePixelRatio||1,2);if(w===W&&h===H&&d===dpr)return true;W=w;H=h;dpr=d;cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);monta();return true}
+  function quadro(t){ctx.setTransform(dpr,0,0,dpr,0,0);ctx.drawImage(bg,0,0,W,H);
+    for(const g of tags){const a=Math.sin(t*1.6+g.ph)*.12,y=H*.2;ctx.save();ctx.translate(g.x,H*.16);ctx.rotate(a);ctx.strokeStyle='#6b4a32';ctx.lineWidth=1.2;ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(0,y-H*.16+4);ctx.stroke();
+      ctx.translate(0,y-H*.16+4);ctx.fillStyle='#fffdf6';ctx.strokeStyle='#b78a4f';ctx.lineWidth=1.5;ctx.beginPath();ctx.roundRect(-30,0,60,22,5);ctx.fill();ctx.stroke();ctx.fillStyle='#b3261e';ctx.font='800 13px Nunito,sans-serif';ctx.textAlign='center';ctx.fillText(g.t,0,16);ctx.restore()}}
+  function laco(agora){if(!corre)return;requestAnimationFrame(laco);if(agora-ultimo<33)return;ultimo=agora;if(document.hidden||!medir())return;quadro((agora-t0)/1000)}
+  const ro=new ResizeObserver(()=>{if(medir())quadro((performance.now()-t0)/1000)});ro.observe(cv.parentElement);
+  if(medir()){quadro(0);if(!reduz.matches){corre=true;ultimo=performance.now();requestAnimationFrame(laco)}}
+  return()=>{corre=false;ro.disconnect()};
+}
+
 /* ---------- tela de escolha ---------- */
-const css=`#areas{position:fixed;inset:0;z-index:150;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;padding:24px;overflow:auto;background:radial-gradient(900px 500px at 78% 0,#6a3d67 0,transparent 70%),linear-gradient(160deg,#4a2a48,#24132a 75%);color:#f2e4f3;font-family:Nunito,"Segoe UI",Roboto,Arial,sans-serif;animation:ar-in .4s both}
+const css=`#areas{position:fixed;inset:0;z-index:150;display:flex;flex-direction:column;align-items:center;justify-content:safe center;gap:26px;padding:64px 24px 24px;overflow:auto;background:radial-gradient(900px 500px at 78% 0,#6a3d67 0,transparent 70%),linear-gradient(160deg,#4a2a48,#24132a 75%);color:#f2e4f3;font-family:Nunito,"Segoe UI",Roboto,Arial,sans-serif;animation:ar-in .4s both}
 @keyframes ar-in{from{opacity:0}to{opacity:1}}#areas.sai{animation:ar-out .35s both}@keyframes ar-out{to{opacity:0;transform:scale(1.02)}}
 #areas .ar-top{position:absolute;left:24px;right:24px;top:18px;display:flex;align-items:center;gap:12px;font-weight:700;font-size:14px;color:#cdb3cb}#areas .ar-top b{color:#fff;font-size:18px}#areas .ar-top .ar-sp{flex:1}
 #areas .ar-top button{padding:6px 16px;border-radius:18px;border:1px solid #ffffff33;background:#ffffff14;color:#f2e4f3;font:inherit;font-weight:800;cursor:pointer;min-height:36px}
 #areas h1{font:800 clamp(26px,4vw,40px)/1.1 Nunito,sans-serif;color:#fff;text-align:center}#areas p.ar-s{color:#cdb3cb;margin-top:-14px;text-align:center}
 .ar-grid{display:flex;gap:26px;flex-wrap:wrap;justify-content:center}
-.ar-card{position:relative;width:min(88vw,500px);height:clamp(220px,38vh,330px);border:0;border-radius:26px;overflow:hidden;padding:0;cursor:pointer;color:#fff;background:#2e1a2e;box-shadow:0 22px 50px -18px #000c,inset 0 0 0 1px #ffffff2e;transition:transform .25s,box-shadow .25s}
+.ar-card{position:relative;width:min(88vw,380px);height:clamp(210px,34vh,300px);border:0;border-radius:26px;overflow:hidden;padding:0;cursor:pointer;color:#fff;background:#2e1a2e;box-shadow:0 22px 50px -18px #000c,inset 0 0 0 1px #ffffff2e;transition:transform .25s,box-shadow .25s}
 .ar-card:hover:not(.off),.ar-card:focus-visible{transform:translateY(-6px) scale(1.015);box-shadow:0 30px 60px -18px #000d,0 0 0 3px #f6c667}.ar-card:focus-visible{outline:none}
 .ar-card .ar-bg{position:absolute;inset:0}.ar-card canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .ar-card .ar-sh{position:absolute;inset:0;background:radial-gradient(ellipse 70% 55% at 50% 50%,#1c0e1c8c,#1c0e1c33 70%,transparent)}
-.ar-card .ar-nm{position:absolute;left:0;right:0;top:50%;transform:translateY(-58%);text-align:center;font:800 clamp(34px,5vw,54px)/1 Nunito,sans-serif;letter-spacing:.14em;text-shadow:0 3px 22px #000a,0 1px 3px #0008}
+.ar-card .ar-nm{position:absolute;left:0;right:0;top:50%;transform:translateY(-58%);text-align:center;font:800 clamp(26px,2.8vw,40px)/1 Nunito,sans-serif;letter-spacing:.1em;text-shadow:0 3px 22px #000a,0 1px 3px #0008}
 .ar-card small{position:absolute;left:0;right:0;top:50%;margin-top:34px;text-align:center;font:800 14px Nunito,sans-serif;letter-spacing:.2em;text-transform:uppercase;text-shadow:0 2px 10px #000a}
 .ar-card.off{cursor:default}.ar-card .ar-b{position:absolute;right:14px;top:14px;padding:4px 12px;border-radius:14px;background:#f6c667;color:#3a2038;font:800 12px Nunito,sans-serif;letter-spacing:.08em;text-transform:uppercase}
 #areas .ar-msg{min-height:22px;color:#f6c667;font-weight:700;text-align:center}`;
@@ -93,7 +114,7 @@ function escolher(o={}){
     el.innerHTML=`<div class="ar-top"><b>Mapa de Dietas</b><span class="ar-sp"></span>${ultimo.email?`<span>${ultimo.email.replace(/[<>&"]/g,'')}</span>`:''}${ultimo.sair?'<button type="button" data-sair>Sair</button>':''}</div><h1>Escolha a área de trabalho</h1><p class="ar-s">Você pode trocar de área depois, pelo menu.</p><div class="ar-grid">${AREAS.map(a=>`<button type="button" class="ar-card${a.ativa?'':' off'}" data-id="${a.id}" ${a.ativa?'':'aria-disabled="true"'}><div class="ar-bg"><canvas aria-hidden="true"></canvas></div><div class="ar-sh"></div><span class="ar-nm">${a.nome}</span><small>${a.sub}</small>${a.ativa?'':'<span class="ar-b">Em breve</span>'}</button>`).join('')}</div><div class="ar-msg" role="status"></div>`;
     document.body.append(el);
     const stops=[];const cards=[...el.querySelectorAll('.ar-card')];
-    cards.forEach(c=>{const cv=c.querySelector('canvas');stops.push(c.dataset.id==='upa'?(window.montaJardim?.(cv)||(()=>{})):cenaSakura(cv))});
+    cards.forEach(c=>{const cv=c.querySelector('canvas');stops.push(c.dataset.id==='upa'?(window.montaJardim?.(cv)||(()=>{})):c.dataset.id==='cmp'?cenaFeira(cv):cenaSakura(cv))});
     const fecha=id=>{try{sessionStorage.setItem(KEY,id)}catch{}stops.forEach(f=>f&&f());el.classList.add('sai');setTimeout(()=>{el.remove();aberta=null;res(id)},330)};
     el.addEventListener('click',e=>{const c=e.target.closest('.ar-card');
       if(e.target.closest('[data-sair]')){ultimo.sair();return}
