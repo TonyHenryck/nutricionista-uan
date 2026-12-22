@@ -27,29 +27,42 @@ const pend=(v)=>{try{v?localStorage.setItem(PEND,'1'):localStorage.removeItem(PE
 const temPend=()=>{try{return !!localStorage.getItem(PEND)}catch{return false}};
 let espera=0,rt=null,canal=false;
 const retentar=fn=>{clearTimeout(rt);espera=Math.min((espera||2000)*2,60000);rt=setTimeout(fn,espera)};
-const enviar=async()=>{ultimo=Date.now();
-  const{error}=await sb.from('mapa_estado').upsert({id:ROW,data:getS(),updated_at:new Date().toISOString(),client:CLIENT});
+let visto='',adiado=null,poll=null;
+const enviar=async()=>{ultimo=Date.now();const ts=new Date().toISOString();
+  const{error}=await sb.from('mapa_estado').upsert({id:ROW,data:getS(),updated_at:ts,client:CLIENT});
   if(error){console.error(error);estado('Sem conexão: tentando de novo…','#a61b1b');retentar(enviar);return false}
-  pend(false);espera=0;estado('Salvo na nuvem ✓');return true};
+  visto=ts;pend(false);espera=0;estado('Salvo na nuvem ✓');return true};
 N.salvar=()=>{pend(true);estado('Salvando…');clearTimeout(tm);tm=setTimeout(enviar,600)};
+/* tempo real: realtime + conferência periódica (cobre quedas do canal e abas em segundo plano) */
+const ocupado=()=>!!$('#dlg')?.open||temPend()||/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName||'');
+const aplicar=r=>{if(!r||!r.data||r.client===CLIENT||(r.updated_at&&Date.parse(r.updated_at)<=Date.parse(visto||0)))return;
+  if(ocupado()){adiado=r;return}
+  adiado=null;visto=r.updated_at||visto;setS(r.data);estado('Atualizado por outro usuário ✓')};
+const checar=async()=>{if(!getS||document.hidden&&!adiado)return;
+  if(adiado&&!ocupado()){aplicar(adiado);return}
+  const{data:h,error}=await sb.from('mapa_estado').select('updated_at,client').eq('id',ROW).maybeSingle();
+  if(error||!h||h.client===CLIENT||Date.parse(h.updated_at)<=Date.parse(visto||0))return;
+  const{data:r}=await sb.from('mapa_estado').select('data,updated_at,client').eq('id',ROW).maybeSingle();aplicar(r)};
 const ouvir=()=>{if(canal)return;canal=true;
-  sb.channel('mapa').on('postgres_changes',{event:'*',schema:'public',table:'mapa_estado'},p=>{
-    const r=p.new;if(!r||r.client===CLIENT||!r.data)return;
-    if($('#dlg')?.open||temPend())return;setS(r.data);estado('Atualizado por outro usuário')}).subscribe()};
+  sb.channel('mapa').on('postgres_changes',{event:'*',schema:'public',table:'mapa_estado'},p=>{const r=p.new;if(r&&r.id===ROW)aplicar(r)})
+    .subscribe(st=>{if(st==='SUBSCRIBED')checar()});
+  clearInterval(poll);poll=setInterval(checar,4000);
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)checar()});addEventListener('focus',checar);
+  $('#dlg')?.addEventListener('close',()=>{if(adiado)setTimeout(checar,50)})};
 const conectar=async()=>{clearTimeout(rt);
-  const{data,error}=await sb.from('mapa_estado').select('data').eq('id',ROW).maybeSingle();
+  const{data,error}=await sb.from('mapa_estado').select('data,updated_at,client').eq('id',ROW).maybeSingle();
   if(error){console.error(error);
     if(error.status===401||error.status===403||/JWT/i.test(error.message||'')){await sb.auth.signOut();await login();return conectar()}
     estado('Nuvem indisponível: tentando de novo…','#a61b1b');return retentar(conectar)}
   espera=0;
-  if(temPend()||!data?.data){if(!await enviar())return}else setS(data.data);
+  if(temPend()||!data?.data){if(!await enviar())return}else{visto=data.updated_at||'';setS(data.data)}
   estado('Conectado ✓');ouvir()};
 N.iniciar=async(get,set)=>{getS=get;setS=set;
   let{data:{session}}=await sb.auth.getSession();if(!session)await login();
   ({data:{session}}=await sb.auth.getSession());
   await window.Areas?.escolher({email:session?.user?.email,sair:async()=>{await sb.auth.signOut();try{sessionStorage.removeItem('mapa-area')}catch{}location.reload()}});
   {const ar=window.Areas?.atual?.()||'upa';if(ar!==(window.__AREA||'upa')){location.reload();return}ROW=ar==='mat'?'maternidade':ar==='cmp'?'compras':'principal'}
-  addEventListener('online',()=>{espera=0;temPend()?enviar():conectar()});
+  addEventListener('online',()=>{espera=0;temPend()?enviar():conectar().then(checar)});
   document.addEventListener('visibilitychange',()=>{if(!document.hidden&&temPend())enviar()});
   await conectar()};
 })();
