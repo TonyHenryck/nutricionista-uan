@@ -14,4 +14,8 @@ create policy "autenticados leem"      on public.mapa_estado for select to authe
 create policy "autenticados inserem"   on public.mapa_estado for insert to authenticated with check (true);
 create policy "autenticados atualizam" on public.mapa_estado for update to authenticated using (true) with check (true);
 
+-- Sem estes GRANTs o Supabase responde 403 mesmo com as policies acima (o app mostra "Sem conexão: tentando de novo…")
+grant usage on schema public to authenticated;
+grant select, insert, update on public.mapa_estado to authenticated;
+
 alter publication supabase_realtime add table public.mapa_estado;
