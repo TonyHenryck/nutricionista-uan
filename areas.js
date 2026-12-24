@@ -6,7 +6,8 @@ const KEY='mapa-area';
 const AREAS=[
   {id:'upa',nome:'UPA',sub:'Mapa de dietas',ativa:true},
   {id:'mat',nome:'MATERNIDADE',sub:'Mapa de dietas',ativa:true},
-  {id:'cmp',nome:'COMPRAS',sub:'Planejar compras',ativa:true}
+  {id:'cmp',nome:'COMPRAS',sub:'Planejar compras',ativa:true},
+  {id:'dia',nome:'DIÁRIAS',sub:'Substituições e WhatsApp',ativa:true}
 ];
 const reduz=matchMedia('(prefers-reduced-motion:reduce)');
 const mulberry=s=>()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
@@ -89,6 +90,25 @@ function cenaFeira(cv){
 }
 
 /* ---------- tela de escolha ---------- */
+/* ---------- cena: calendário com dias que se acendem (diárias) ---------- */
+function cenaDiarias(cv){
+  const ctx=cv.getContext('2d');let W=0,H=0,dpr=1,corre=false,ultimo=0,t0=performance.now();
+  const COL=7,LIN=4;
+  function medir(){const p=cv.parentElement;if(!p||!p.clientWidth||!p.clientHeight)return false;const w=p.clientWidth,h=p.clientHeight,d=Math.min(devicePixelRatio||1,2);if(w===W&&h===H&&d===dpr)return true;W=w;H=h;dpr=d;cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);return true}
+  function quadro(t){ctx.setTransform(dpr,0,0,dpr,0,0);
+    const f=ctx.createLinearGradient(0,0,W,H);f.addColorStop(0,'#1f6f78');f.addColorStop(.55,'#2f9a8f');f.addColorStop(1,'#7fcfa0');ctx.fillStyle=f;ctx.fillRect(0,0,W,H);
+    const mx=W*.1,top=H*.16,cw=(W-2*mx)/COL,ch=(H*.7)/LIN,n=COL*LIN,ativo=Math.floor(t*1.6)%n,troca=(ativo+9)%n;
+    ctx.fillStyle='#ffffff22';ctx.beginPath();ctx.roundRect(mx-10,top-H*.1,W-2*mx+20,H*.88,18);ctx.fill();
+    ctx.fillStyle='#d9494a';ctx.beginPath();ctx.roundRect(mx-10,top-H*.1,W-2*mx+20,H*.1,[18,18,0,0]);ctx.fill();
+    for(let i=0;i<n;i++){const c=i%COL,l=(i/COL)|0,x=mx+c*cw+3,y=top+l*ch+3,w=cw-6,h=ch-6,k=i===ativo?1:i===troca?.65:0;
+      ctx.fillStyle=k?`rgba(246,198,103,${.35+k*.65})`:'#ffffff30';ctx.beginPath();ctx.roundRect(x,y,w,h,7);ctx.fill();
+      if(k){ctx.strokeStyle='#3a2038';ctx.lineWidth=2.2;ctx.lineCap='round';ctx.lineJoin='round';ctx.beginPath();ctx.moveTo(x+w*.3,y+h*.52);ctx.lineTo(x+w*.45,y+h*.68);ctx.lineTo(x+w*.72,y+h*.32);ctx.stroke()}}
+    }
+  function laco(agora){if(!corre)return;requestAnimationFrame(laco);if(agora-ultimo<66)return;ultimo=agora;if(document.hidden||!medir())return;quadro((agora-t0)/1000)}
+  const ro=new ResizeObserver(()=>{if(medir())quadro((performance.now()-t0)/1000)});ro.observe(cv.parentElement);
+  if(medir()){quadro(0);if(!reduz.matches){corre=true;ultimo=performance.now();requestAnimationFrame(laco)}}
+  return()=>{corre=false;ro.disconnect()}
+}
 const css=`#areas{position:fixed;inset:0;z-index:150;display:flex;flex-direction:column;align-items:center;justify-content:safe center;gap:26px;padding:64px 24px 24px;overflow:auto;background:radial-gradient(900px 500px at 78% 0,#6a3d67 0,transparent 70%),linear-gradient(160deg,#4a2a48,#24132a 75%);color:#f2e4f3;font-family:Nunito,"Segoe UI",Roboto,Arial,sans-serif;animation:ar-in .4s both}
 @keyframes ar-in{from{opacity:0}to{opacity:1}}#areas.sai{animation:ar-out .35s both}@keyframes ar-out{to{opacity:0;transform:scale(1.02)}}
 #areas .ar-top{position:absolute;left:24px;right:24px;top:18px;display:flex;align-items:center;gap:12px;font-weight:700;font-size:14px;color:#cdb3cb}#areas .ar-top b{color:#fff;font-size:18px}#areas .ar-top .ar-sp{flex:1}
@@ -114,7 +134,7 @@ function escolher(o={}){
     el.innerHTML=`<div class="ar-top"><b>Mapa de Dietas</b><span class="ar-sp"></span>${ultimo.email?`<span>${ultimo.email.replace(/[<>&"]/g,'')}</span>`:''}${ultimo.sair?'<button type="button" data-sair>Sair</button>':''}</div><h1>Escolha a área de trabalho</h1><p class="ar-s">Você pode trocar de área depois, pelo menu.</p><div class="ar-grid">${AREAS.map(a=>`<button type="button" class="ar-card${a.ativa?'':' off'}" data-id="${a.id}" ${a.ativa?'':'aria-disabled="true"'}><div class="ar-bg"><canvas aria-hidden="true"></canvas></div><div class="ar-sh"></div><span class="ar-nm">${a.nome}</span><small>${a.sub}</small>${a.ativa?'':'<span class="ar-b">Em breve</span>'}</button>`).join('')}</div><div class="ar-msg" role="status"></div>`;
     document.body.append(el);
     const stops=[];const cards=[...el.querySelectorAll('.ar-card')];
-    cards.forEach(c=>{const cv=c.querySelector('canvas');stops.push(c.dataset.id==='upa'?(window.montaJardim?.(cv)||(()=>{})):c.dataset.id==='cmp'?cenaFeira(cv):cenaSakura(cv))});
+    cards.forEach(c=>{const cv=c.querySelector('canvas');stops.push(c.dataset.id==='upa'?(window.montaJardim?.(cv)||(()=>{})):c.dataset.id==='cmp'?cenaFeira(cv):c.dataset.id==='dia'?cenaDiarias(cv):cenaSakura(cv))});
     const fecha=id=>{try{sessionStorage.setItem(KEY,id)}catch{}stops.forEach(f=>f&&f());el.classList.add('sai');setTimeout(()=>{el.remove();aberta=null;res(id)},330)};
     el.addEventListener('click',e=>{const c=e.target.closest('.ar-card');
       if(e.target.closest('[data-sair]')){ultimo.sair();return}

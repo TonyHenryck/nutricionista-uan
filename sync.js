@@ -61,7 +61,7 @@ N.iniciar=async(get,set)=>{getS=get;setS=set;
   let{data:{session}}=await sb.auth.getSession();if(!session)await login();
   ({data:{session}}=await sb.auth.getSession());
   await window.Areas?.escolher({email:session?.user?.email,sair:async()=>{await sb.auth.signOut();try{sessionStorage.removeItem('mapa-area')}catch{}location.reload()}});
-  {const ar=window.Areas?.atual?.()||'upa';if(ar!==(window.__AREA||'upa')){location.reload();return}ROW=ar==='mat'?'maternidade':ar==='cmp'?'compras':'principal'}
+  {const ar=window.Areas?.atual?.()||'upa';if(ar!==(window.__AREA||'upa')){location.reload();return}ROW=ar==='mat'?'maternidade':ar==='cmp'?'compras':ar==='dia'?'diarias':'principal'}
   addEventListener('online',()=>{espera=0;temPend()?enviar():conectar().then(checar)});
   document.addEventListener('visibilitychange',()=>{if(!document.hidden&&temPend())enviar()});
   await conectar()};
