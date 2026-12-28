@@ -11,8 +11,8 @@ const CFG={
  cat:{img:'img/gato.webp',som:'sons/miau.ogg',FW:146,FH:128,chao:.985,larg:146/128,SEQ:{idle:[0,10,8],walk:[1,10,11],jump:[2,8,8],run:[3,8,14],slide:[4,10,10],hurt:[5,10,10],fall:[6,8,10],dead:[7,10,10]}},
  dog:{img:'img/cachorro.webp',som:'sons/au.ogg',FW:146,FH:128,chao:.985,larg:146/128,SEQ:{idle:[0,10,8],walk:[1,10,11],jump:[2,8,8],run:[3,8,14],slide:[4,10,10],hurt:[5,10,10],fall:[6,8,10],dead:[7,10,10]}},
  pup:{img:'img/filhote.webp',som:'sons/filhote.ogg',FW:128,FH:128,chao:.9375,larg:1,SEQ:{idle:[0,4,5],walk:[1,4,8],esq:[2,4,8]}}};
-let bicho='';try{bicho=sessionStorage.getItem('mapa-bicho')||''}catch{}
-if(!CFG[bicho]){bicho=['cat','dog','pup'][Math.floor(Math.random()*3)];try{sessionStorage.setItem('mapa-bicho',bicho)}catch{}}
+/* Fixo no filhote. Para voltar ao sorteio ou usar o gato/cachorro, troque por 'cat', 'dog' ou sorteie entre as chaves de CFG. */
+const bicho='pup';
 const C=CFG[bicho],FW=C.FW,FH=C.FH,SEQ=C.SEQ;
 const img=new Image();let pronta=false;img.onload=()=>{pronta=true};img.src=C.img;
 let som=null;const toca=()=>{try{if(!som){som=new Audio(C.som);som.volume=.6}som.currentTime=0;som.play().catch(()=>{})}catch{}};
