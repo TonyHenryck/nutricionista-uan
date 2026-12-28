@@ -29,3 +29,4 @@ App estático (HTML único) para o mapa de dietas, com login e sincronização v
 
 - Bichinhos do cabeçalho da Maternidade (`img/bichos.webp`): pacote de sprites "cat and dog" enviado pelo responsável do projeto, redimensionado e reunido numa folha.
 - Sons de miado e latido (`sons/`): "Animals & Creatures, Free 40-Sound Sampler", de AHTu20 (uso livre em apps; crédito apreciado).
+- Filhote do cabeçalho (`img/filhote.webp`, `sons/filhote.ogg`): arte e som criados pela equipe com IA.
