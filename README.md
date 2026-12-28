@@ -24,3 +24,8 @@ App estático (HTML único) para o mapa de dietas, com login e sincronização v
 1. Vercel → Project → Settings → Domains → adicione `nutricionista.oceanenia.com.br`.
 2. No DNS de `oceanenia.com.br` crie: **CNAME** `nutricionista` → `cname.vercel-dns.com` (ou o valor que a Vercel mostrar).
 3. Aguarde a propagação; o HTTPS é emitido automaticamente.
+
+## Créditos
+
+- Bichinhos do cabeçalho da Maternidade (`img/bichos.webp`): pacote de sprites "cat and dog" enviado pelo responsável do projeto, redimensionado e reunido numa folha.
+- Sons de miado e latido (`sons/`): "Animals & Creatures, Free 40-Sound Sampler", de AHTu20 (uso livre em apps; crédito apreciado).
