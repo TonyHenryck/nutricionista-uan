@@ -6,8 +6,8 @@ const KEY='mapa-area';
 const AREAS=[
   {id:'upa',nome:'UPA',sub:'Mapa de dietas',ativa:true},
   {id:'mat',nome:'MATERNIDADE',sub:'Mapa de dietas',ativa:true},
-  {id:'cmp',nome:'COMPRAS',sub:'Planejar compras',ativa:true},
-  {id:'dia',nome:'DIÁRIAS',sub:'Substituições e WhatsApp',ativa:true}
+  {id:'cmp',nome:'COMPRAS',sub:'Planejar compras',ativa:false},
+  {id:'dia',nome:'DIÁRIAS',sub:'Substituições e WhatsApp',ativa:false}
 ];
 const reduz=matchMedia('(prefers-reduced-motion:reduce)');
 const mulberry=s=>()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
@@ -124,14 +124,16 @@ const css=`#areas{position:fixed;inset:0;z-index:150;display:flex;flex-direction
 .ar-card.off{cursor:default}.ar-card .ar-b{position:absolute;right:14px;top:14px;padding:4px 12px;border-radius:14px;background:#f6c667;color:#3a2038;font:800 12px Nunito,sans-serif;letter-spacing:.08em;text-transform:uppercase}
 #areas .ar-msg{min-height:22px;color:#f6c667;font-weight:700;text-align:center}`;
 let ultimo={},aberta=null;
+/* Áreas desativadas (ativa:false) não aparecem na escolha e ficam guardadas para quando forem religadas. */
+const ativaId=id=>!!AREAS.find(a=>a.id===id&&a.ativa);
 function escolher(o={}){
   ultimo={...ultimo,...o};
-  try{if(sessionStorage.getItem(KEY)&&!o.forcar)return Promise.resolve(sessionStorage.getItem(KEY))}catch{}
+  try{if(ativaId(sessionStorage.getItem(KEY))&&!o.forcar)return Promise.resolve(sessionStorage.getItem(KEY))}catch{}
   if(aberta)return aberta;
   aberta=new Promise(res=>{
     if(!document.getElementById('ar-css')){const st=document.createElement('style');st.id='ar-css';st.textContent=css;document.head.append(st)}
     const el=document.createElement('div');el.id='areas';el.setAttribute('role','dialog');el.setAttribute('aria-label','Escolha a área de trabalho');
-    el.innerHTML=`<div class="ar-top"><b>Mapa de Dietas</b><span class="ar-sp"></span>${ultimo.email?`<span>${ultimo.email.replace(/[<>&"]/g,'')}</span>`:''}${ultimo.sair?'<button type="button" data-sair>Sair</button>':''}</div><h1>Escolha a área de trabalho</h1><p class="ar-s">Você pode trocar de área depois, pelo menu.</p><div class="ar-grid">${AREAS.map(a=>`<button type="button" class="ar-card${a.ativa?'':' off'}" data-id="${a.id}" ${a.ativa?'':'aria-disabled="true"'}><div class="ar-bg"><canvas aria-hidden="true"></canvas></div><div class="ar-sh"></div><span class="ar-nm">${a.nome}</span><small>${a.sub}</small>${a.ativa?'':'<span class="ar-b">Em breve</span>'}</button>`).join('')}</div><div class="ar-msg" role="status"></div>`;
+    el.innerHTML=`<div class="ar-top"><b>Mapa de Dietas</b><span class="ar-sp"></span>${ultimo.email?`<span>${ultimo.email.replace(/[<>&"]/g,'')}</span>`:''}${ultimo.sair?'<button type="button" data-sair>Sair</button>':''}</div><h1>Escolha a área de trabalho</h1><p class="ar-s">Você pode trocar de área depois, pelo menu.</p><div class="ar-grid">${AREAS.filter(a=>a.ativa).map(a=>`<button type="button" class="ar-card${a.ativa?'':' off'}" data-id="${a.id}" ${a.ativa?'':'aria-disabled="true"'}><div class="ar-bg"><canvas aria-hidden="true"></canvas></div><div class="ar-sh"></div><span class="ar-nm">${a.nome}</span><small>${a.sub}</small>${a.ativa?'':'<span class="ar-b">Em breve</span>'}</button>`).join('')}</div><div class="ar-msg" role="status"></div>`;
     document.body.append(el);
     const stops=[];const cards=[...el.querySelectorAll('.ar-card')];
     cards.forEach(c=>{const cv=c.querySelector('canvas');stops.push(c.dataset.id==='upa'?(window.montaJardim?.(cv)||(()=>{})):c.dataset.id==='cmp'?cenaFeira(cv):c.dataset.id==='dia'?cenaDiarias(cv):cenaSakura(cv))});
@@ -144,5 +146,5 @@ function escolher(o={}){
     cards[0].focus();
   });
   return aberta}
-window.Areas={escolher,atual:()=>{try{return sessionStorage.getItem(KEY)||'upa'}catch{return'upa'}}};
+window.Areas={escolher,atual:()=>{try{const v=sessionStorage.getItem(KEY);return ativaId(v)?v:'upa'}catch{return'upa'}}};
 })();
