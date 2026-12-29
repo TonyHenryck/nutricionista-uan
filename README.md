@@ -31,3 +31,4 @@ App estático (HTML único) para o mapa de dietas, com login e sincronização v
 - Sons de miado e latido (`sons/`): "Animals & Creatures, Free 40-Sound Sampler", de AHTu20 (uso livre em apps; crédito apreciado).
 - Filhote do cabeçalho: arte (`img/filhote.webp`) criada pela equipe com IA; latido (`sons/filhote.ogg`) do pacote "Animals & Creatures, Free 40-Sound Sampler", de AHTu20 (`puppy_bark_01`).
 - Cenário do card da Maternidade (`img/cerejeiras.webp`): lago com cerejeiras e montanha, 64 quadros de animação enviados pela equipe, reunidos numa folha.
+- Cenário do card da UPA (`img/campo.webp`): campo florido ao nascer do sol, 64 quadros de animação enviados pela equipe, reunidos numa folha.
