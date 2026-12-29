@@ -32,3 +32,4 @@ App estático (HTML único) para o mapa de dietas, com login e sincronização v
 - Filhote do cabeçalho: arte (`img/filhote.webp`) criada pela equipe com IA; latido (`sons/filhote.ogg`) do pacote "Animals & Creatures, Free 40-Sound Sampler", de AHTu20 (`puppy_bark_01`).
 - Cenário do card da Maternidade (`img/cerejeiras.webp`): lago com cerejeiras e montanha, 64 quadros de animação enviados pela equipe, reunidos numa folha.
 - Cenário do card da UPA (`img/campo.webp`): campo florido ao nascer do sol, 64 quadros de animação enviados pela equipe, reunidos numa folha.
+- Fundo da tela de escolha da área (`img/fundo-mar.mp4` e `img/fundo-mar.webp`): vídeo em pixel art do mar ao pôr do sol enviado pela equipe, comprimido para a web (sem áudio).
