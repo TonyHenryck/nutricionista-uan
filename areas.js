@@ -69,6 +69,20 @@ function cenaSakura(cv){
   return()=>{corre=false;ro.disconnect()};
 }
 
+/* ---------- cena: lago com cerejeiras e montanha (quadros animados em img/cerejeiras.webp: 8x8 quadros de 256 px, 70 ms cada) ---------- */
+function cenaCerejeiras(cv){
+  const ctx=cv.getContext('2d'),img=new Image(),FR=64,MS=70;let W=0,H=0,dpr=1,corre=false,ult=-1,ro=null,reserva=null,viva=true;const t0=performance.now();
+  const medir=()=>{const p=cv.parentElement;if(!p||!p.clientWidth||!p.clientHeight)return false;const w=p.clientWidth,h=p.clientHeight,d=Math.min(devicePixelRatio||1,2);if(w===W&&h===H&&d===dpr)return true;W=w;H=h;dpr=d;cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);ult=-1;return true};
+  const quadro=n=>{if(!img.complete||!img.naturalWidth)return;ctx.setTransform(dpr,0,0,dpr,0,0);ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';
+    const e=Math.max(W,H)/256,vh=H/e,vw=W/e,sx=(256-vw)/2,sy=(256-vh)*.3;ctx.drawImage(img,(n%8)*256+sx,((n/8)|0)*256+sy,vw,vh,0,0,W,H)};
+  const laco=agora=>{if(!corre)return;requestAnimationFrame(laco);if(document.hidden||!medir())return;const n=Math.floor((agora-t0)/MS)%FR;if(n!==ult){ult=n;quadro(n)}};
+  img.onload=()=>{if(!viva)return;if(medir())quadro(0);if(!reduz.matches){corre=true;requestAnimationFrame(laco)}};
+  img.onerror=()=>{if(viva)reserva=cenaSakura(cv)};
+  img.src='img/cerejeiras.webp';
+  ro=new ResizeObserver(()=>{if(!reserva&&medir())quadro(Math.max(ult,0))});ro.observe(cv.parentElement);
+  return()=>{viva=false;corre=false;ro.disconnect();reserva&&reserva()};
+}
+
 /* ---------- cena: feira (toldo, frutas e legumes, etiquetas de preço) ---------- */
 function cenaFeira(cv){
   const ctx=cv.getContext('2d');let W=0,H=0,dpr=1,bg=null,tags=[],corre=false,ultimo=0,t0=performance.now();
@@ -136,7 +150,7 @@ function escolher(o={}){
     el.innerHTML=`<div class="ar-top"><b>Mapa de Dietas</b><span class="ar-sp"></span>${ultimo.email?`<span>${ultimo.email.replace(/[<>&"]/g,'')}</span>`:''}${ultimo.sair?'<button type="button" data-sair>Sair</button>':''}</div><h1>Escolha a área de trabalho</h1><p class="ar-s">Você pode trocar de área depois, pelo menu.</p><div class="ar-grid">${AREAS.filter(a=>a.ativa).map(a=>`<button type="button" class="ar-card${a.ativa?'':' off'}" data-id="${a.id}" ${a.ativa?'':'aria-disabled="true"'}><div class="ar-bg"><canvas aria-hidden="true"></canvas></div><div class="ar-sh"></div><span class="ar-nm">${a.nome}</span><small>${a.sub}</small>${a.ativa?'':'<span class="ar-b">Em breve</span>'}</button>`).join('')}</div><div class="ar-msg" role="status"></div>`;
     document.body.append(el);
     const stops=[];const cards=[...el.querySelectorAll('.ar-card')];
-    cards.forEach(c=>{const cv=c.querySelector('canvas');stops.push(c.dataset.id==='upa'?(window.montaJardim?.(cv)||(()=>{})):c.dataset.id==='cmp'?cenaFeira(cv):c.dataset.id==='dia'?cenaDiarias(cv):cenaSakura(cv))});
+    cards.forEach(c=>{const cv=c.querySelector('canvas');stops.push(c.dataset.id==='upa'?(window.montaJardim?.(cv)||(()=>{})):c.dataset.id==='cmp'?cenaFeira(cv):c.dataset.id==='dia'?cenaDiarias(cv):cenaCerejeiras(cv))});
     const fecha=id=>{try{sessionStorage.setItem(KEY,id)}catch{}stops.forEach(f=>f&&f());el.classList.add('sai');setTimeout(()=>{el.remove();aberta=null;res(id)},330)};
     el.addEventListener('click',e=>{const c=e.target.closest('.ar-card');
       if(e.target.closest('[data-sair]')){ultimo.sair();return}
