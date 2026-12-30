@@ -511,7 +511,7 @@ const xlsLinhas=async arq=>{const z=await lerZip(await arq.arrayBuffer()),xml=as
    if(ty==='s')val=strs[+v];else if(ty==='inlineStr')val=tg(x,'t').map(y=>y.textContent).join('');else if(ty==='str')val=v;else if(ty==='b'||ty==='e'||v==null)val=null;else val=Number(v);if(val!=null&&val!=='')c[col]=val});return{n:+r.getAttribute('r'),c}});
   if(rows.some(r=>Object.values(r.c).some(v=>/NOME DO PACIENTE/i.test(String(v)))))return rows}
  throw new Error('sem planilha')};
-const impSetor=A=>{const K=A.replace(/\s+/g,' ').trim();if(/EXTENS.*POSTO ?1/.test(K))return'p1b';if(/POSTO ?1.*ENF\w* ?0?1\b/.test(K))return'p1a';if(/POSTO ?1.*ENF\w* ?0?2\b/.test(K))return'p1b';if(/^UTI\b/.test(K))return'uti';const m=K.match(/POSTO ?2.*ENF\w* ?0?(\d+)/);if(m)return'e'+pad(+m[1]);const s=S.setores.find(s=>N(s.nome)===K);return s?s.id:''};
+const impSetor=A=>{const K=A.replace(/\s+/g,' ').trim();if(/EXTENS.*POSTO ?1/.test(K))return'p1b';if(/POSTO ?1.*ENF\w* ?0?1\b/.test(K))return'p1a';if(/POSTO ?1.*ENF\w* ?0?2\b/.test(K))return'p1b';if(/^UTI\b/.test(K))return'uti';const m=K.match(/POSTO ?[23].*ENF\w* ?0?(\d+)/);if(m)return'e'+pad(+m[1]);const s=S.setores.find(s=>N(s.nome)===K);return s?s.id:''};
 const impDieta=txt=>{let T=' '+String(txt).toUpperCase().replace(/[\/,+;()]/g,' ')+' ',cons='';const tira=re=>{const ok=re.test(T);if(ok)T=T.replace(new RegExp(re.source,'g'),' ');return ok};
  const z=/\sZERO\s/.test(T),b=/\sBRANDA\s/.test(T),l=/\sLIVRE\s/.test(T);cons=z?ZERO:b?'BRANDA':l?'LIVRE':'';tira(/\sZERO(?=\s)/);tira(/\sBRANDA(?=\s)/);tira(/\sLIVRE(?=\s)/);if(!S.cons.includes(cons))cons='';
  const M=[['DMG',/\sDMG(?=\s)/],['DM',/\sDM(?=\s)|\sDIABET\w*/],['HAS',/\sHAS(?=\s)|\sHIPERTENS\w*/],['HIPOSSÓDICA',/\sHIPOSS?[ÓO]DIC\w*/],['HIPERPROTEICA',/\sHIPERPROT\w*/],['HIPERFÉRRICA',/\sHIPERF[ÉE]R+IC\w*/],['LAXATIVA',/\sLAXAT\w*/],['CONSTIPANTE',/\sCONSTIP\w*/],['ÁGUA DE COCO',/\s[ÁA]GUA\s+DE\s+COCO(?=\s)/],['INT À LACTOSE',/(\sINTOLERANT\w*)?(\s(A|À))?\sLACTOSE(?=\s)/],['INT AO GLÚTEN (CELÍACA)',/(\sINTOLERANT\w*)?(\sAO)?\sGL[ÚU]TEN(?=\s)|\sCEL[ÍI]AC\w*/]],ach=new Set();
@@ -521,11 +521,11 @@ const impIdade=v=>{let d=null;if(typeof v==='number'&&v>20000)d=new Date(Date.UT
  if(!d||isNaN(d))return'';const h=new Date();let a=h.getFullYear()-d.getUTCFullYear();if(h.getMonth()<d.getUTCMonth()||(h.getMonth()===d.getUTCMonth()&&h.getDate()<d.getUTCDate()))a--;return a>=0&&a<120?String(a):''};
 const lev=(a,b)=>{const m=a.length,n=b.length;let p=Array.from({length:n+1},(_,j)=>j);for(let i=1;i<=m;i++){const q=[i];for(let j=1;j<=n;j++)q[j]=Math.min(p[j]+1,q[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=q}return p[n]};
 const VOCD=[['HIPOSSODICA','HIPOSSÓDICA','r'],['HIPERPROTEICA','HIPERPROTEICA','r'],['HIPERFERRICA','HIPERFÉRRICA','r'],['LAXATIVA','LAXATIVA','r'],['CONSTIPANTE','CONSTIPANTE','r'],['DIABETICA','DM','r'],['DIABETICO','DM','r'],['HIPERTENSA','HAS','r'],['HIPERTENSO','HAS','r'],['BRANDA','BRANDA','c']];
-const impMonta=rows=>{const tx=v=>v==null?'':String(v).replace(/\s+/g,' ').trim(),sec=new Map(),avisos=[],notas=[],acertos=new Map(),fora=[];let atual='',data='',lidos=0;const numL=l=>+((l.exib.match(/(\d+)\s*$/)||[])[1]);
+const impMonta=rows=>{const tx=v=>v==null?'':String(v).replace(/\s+/g,' ').trim(),sec=new Map(),avisos=[],notas=[],acertos=new Map(),fora=[];let atual='',data='',lidos=0,ruim='';const numL=l=>+((l.exib.match(/(\d+)\s*$/)||[])[1]);
  for(const{c}of rows){const A=N(tx(c.A));if(!data){const m=Object.values(c).map(tx).join(' ').match(/DATA:\s*(\d{2}\/\d{2}\/\d{4})/i);if(m)data=m[1]}
   const m=A.match(/^LEITO\s*0*(\d+)\b/);
    if(m){const n=+m[1],nome=tx(c.B).toUpperCase();if(nome)lidos++;
-    if(!atual){if(nome)fora.push({nome,leito:'leito '+n,dieta0:tx(c.D),motivo:'a linha está antes de qualquer título de ala'});continue}
+    if(!atual){if(nome)fora.push({nome,leito:'leito '+n,dieta0:tx(c.D),motivo:ruim?`o título “${ruim}” não foi reconhecido pelo sistema`:'a linha está antes de qualquer título de ala'});continue}
     let l=MLEITOS.find(x=>x.setor===atual&&numL(x)===n),dest=atual;
      /* título da ala errado (ex.: leitos 53 a 59 sob "ENF 13"): acha a enfermaria a que o leito pertence */
      if(!l&&/^e\d/.test(atual)){const o=MLEITOS.find(x=>/^e\d/.test(x.setor)&&x.setor!==atual&&numL(x)===n);if(o){l=o;dest=o.setor;const k=atual+'>'+dest,a=acertos.get(k)||{de:atual,para:dest,ns:[]};a.ns.push(n);acertos.set(k,a)}}
@@ -541,7 +541,7 @@ const impMonta=rows=>{const tx=v=>v==null?'':String(v).replace(/\s+/g,' ').trim(
     const ant=g.ls.get(l.id);if(ant&&!ant.livre)why.push(`o leito aparece duas vezes na planilha (antes: ${ant.nome.split(' ')[0]}…); ficou este`);if(ant&&!ant.livre)fora.push({nome:ant.nome,leito:l.exib,dieta0:ant.dieta0,motivo:`o leito aparece duas vezes na planilha; ficou o último (${nome.split(' ')[0]}…)`});
     g.ls.set(l.id,{l,nome,idade:impIdade(c.C),cons,restr,obs:ob,sobra,dieta0:tx(c.D),why})}
   else if(/^OBS\s*:/.test(A)){const t=tx(c.A);if(!notas.includes(t))notas.push(t)}
-  else if(tx(c.A)&&!/^(LEITO|OBS|UNIDADE|NUTRICIONISTA|FORMULARIO|MAPA|NOME|DATA)/.test(A)){const id=impSetor(A);if(id)atual=id}}
+  else if(tx(c.A)&&!/^(LEITO|OBS|UNIDADE|NUTRICIONISTA|FORMULARIO|MAPA|NOME|DATA)/.test(A)){const id=impSetor(A);if(id){atual=id;ruim=''}else if(/POSTO|ENF|UTI|EXTENS|\bALA\b/.test(A)){atual='';ruim=tx(c.A)}}}
  const lista=[...sec.values()].map(g=>({...g,ls:[...g.ls.values()].sort((a,b)=>MLEITOS.indexOf(a.l)-MLEITOS.indexOf(b.l))}));
  const corrigidos=[...acertos.values()].map(a=>{const ns=a.ns.sort((x,y)=>x-y),faixa=ns.length>1?`${ns[0]} a ${ns[ns.length-1]}`:`${ns[0]}`;return `Os leitos ${faixa} estavam sob o título \u201c${setor(a.de).nome}\u201d, mas pertencem à ${setor(a.para).nome}. Foram colocados na ${setor(a.para).nome}.`});
  return{data,lista,avisos,notas,corrigidos,fora,lidos}};
